@@ -1,0 +1,8 @@
+
+import 'package:sgcp/feature/user/Home/ues/ue/Domain/repositories/ue_repositories.dart';
+
+class UeDeleteImpl implements UeDeleteRepositories {
+  Future<bool> delete(int id) async  {
+    return await true;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "458539679627",
+    "project_id": "sgcp-a4c3c",
+    "storage_bucket": "sgcp-a4c3c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458539679627:android:953703dba0f2ec5099b98e",
+        "android_client_info": {
+          "package_name": "com.example.sgcp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhZ56qBJ60vcJxc9VgstI8iEgMz1aB0p0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
