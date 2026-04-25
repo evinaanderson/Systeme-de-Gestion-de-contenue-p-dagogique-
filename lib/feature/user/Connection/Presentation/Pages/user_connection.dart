@@ -1,112 +1,112 @@
-import 'package:sgcp/feature/user/Configuration/Theme/theme_manager.dart';
-import 'package:flutter/material.dart';
-import 'package:sgcp/feature/user/Connection/Presentation/Pages/social_signup.dart';
-import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
+// import 'package:sgcp/feature/user/Configuration/Themes/theme_manager.dart';
+// import 'package:flutter/material.dart';
+// import 'package:sgcp/feature/user/Connection/Presentation/Pages/social_signup.dart';
+// import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
 
-class LoginPage extends StatefulWidget {
+// class LoginPage extends StatefulWidget {
 
-  final ThemeManager themeManager;
+//   final ThemeManager themeManager;
 
-  LoginPage({
-    super.key,
-    required this.themeManager,
-  });
+//   LoginPage({
+//     super.key,
+//     required this.themeManager,
+//   });
 
-  @override
-  State<LoginPage> createState() => _LoginPageState();
-}
+//   @override
+//   State<LoginPage> createState() => _LoginPageState();
+// }
 
-class _LoginPageState extends State<LoginPage> {
-  bool _isObscured = true;
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+// class _LoginPageState extends State<LoginPage> {
+//   bool _isObscured = true;
+//   final TextEditingController emailController = TextEditingController();
+//   final TextEditingController passwordController = TextEditingController();
 
-  void _togglePassworldVisibility() {
-    setState(() {
-      _isObscured = !_isObscured;
-    });
-  }
+//   void _togglePassworldVisibility() {
+//     setState(() {
+//       _isObscured = !_isObscured;
+//     });
+//   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: const Text('Se connecter'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.brightness_6),
-            onPressed: () {
-              widget.themeManager.toggleLightDark();
-            },
-          ),
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: ListView(
-          children: [
-            const SizedBox(height: 40),
-            TextField(
-              controller: emailController,
-              decoration: InputDecoration(
-                labelText: 'Email',
-                prefixIcon: const Icon(Icons.email),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            TextField(
-              controller: passwordController,
-              obscureText: _isObscured,
-              decoration: InputDecoration(
-                labelText: 'Password',
-                prefixIcon: const Icon(Icons.lock),
-                suffixIcon: IconButton(
-                  onPressed: _togglePassworldVisibility,
-                  icon: Icon(_isObscured ? Icons.visibility_off: Icons.visibility),
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                // TODO: sign-up logic
-              },
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: const Text('Connexion'),
-            ),
-            const SizedBox(height: 20),
-            const Center(child: Text('Ou se connecter avec')),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                SocialLoginButton(iconPath: 'assets/images/google.svg', onTap: () {}),
-                SocialLoginButton(iconPath: 'assets/images/facebook.svg', onTap: () {}),
-                SocialLoginButton(iconPath: 'assets/images/apple.svg', onTap: () {}),
-              ],
-            ),
-            const SizedBox(height: 20),
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text("Vous n'avez pas de compte? Cree un compte"),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+//       appBar: AppBar(
+//         title: const Text('Se connecter'),
+//         actions: [
+//           IconButton(
+//             icon: const Icon(Icons.brightness_6),
+//             onPressed: () {
+//               widget.themeManager.toggleLightDark();
+//             },
+//           ),
+//         ],
+//       ),
+//       body: Padding(
+//         padding: const EdgeInsets.all(16.0),
+//         child: ListView(
+//           children: [
+//             const SizedBox(height: 40),
+//             TextField(
+//               controller: emailController,
+//               decoration: InputDecoration(
+//                 labelText: 'Email',
+//                 prefixIcon: const Icon(Icons.email),
+//                 border: OutlineInputBorder(
+//                   borderRadius: BorderRadius.circular(12),
+//                 ),
+//               ),
+//             ),
+//             const SizedBox(height: 20),
+//             TextField(
+//               controller: passwordController,
+//               obscureText: _isObscured,
+//               decoration: InputDecoration(
+//                 labelText: 'Password',
+//                 prefixIcon: const Icon(Icons.lock),
+//                 suffixIcon: IconButton(
+//                   onPressed: _togglePassworldVisibility,
+//                   icon: Icon(_isObscured ? Icons.visibility_off: Icons.visibility),
+//                 ),
+//                 border: OutlineInputBorder(
+//                   borderRadius: BorderRadius.circular(12),
+//                 ),
+//               ),
+//             ),
+//             const SizedBox(height: 20),
+//             ElevatedButton(
+//               onPressed: () {
+//                 // TODO: sign-up logic
+//               },
+//               style: ElevatedButton.styleFrom(
+//                 padding: const EdgeInsets.symmetric(vertical: 16),
+//                 shape: RoundedRectangleBorder(
+//                   borderRadius: BorderRadius.circular(12),
+//                 ),
+//               ),
+//               child: const Text('Connexion'),
+//             ),
+//             const SizedBox(height: 20),
+//             const Center(child: Text('Ou se connecter avec')),
+//             const SizedBox(height: 16),
+//             Row(
+//               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//               children: [
+//                 SocialLoginButton(iconPath: 'assets/images/logos/google.svg', onTap: () {}),
+//                 SocialLoginButton(iconPath: 'assets/images/logos/facebook.svg', onTap: () {}),
+//                 SocialLoginButton(iconPath: 'assets/images/logos/apple.svg', onTap: () {}),
+//               ],
+//             ),
+//             const SizedBox(height: 20),
+//             TextButton(
+//               onPressed: () {
+//                 Navigator.pop(context);
+//               },
+//               child: const Text("Vous n'avez pas de compte? Cree un compte"),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
