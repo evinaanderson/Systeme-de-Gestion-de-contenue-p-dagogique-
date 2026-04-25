@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:sgcp/feature/user/Configuration/Theme/theme_manager.dart';
+import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_connection.dart';
+import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
+// import 'package:sgcp/feature/user/Configuration/app_theme.dart';
+// import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_connection.dart';
 import 'package:sgcp/feature/user/Integration/core/injection_dependences.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:sgcp/firebase_options.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+// import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,71 +28,80 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   
-  // ThemeData _currentTheme = _lightTheme;
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   _loadTheme();
-  // }
+  final ThemeManager _themeManager = ThemeManager();
 
-  // // Nos themes
-  // static final _lightTheme = ThemeData(brightness: Brightness.light, primarySwatch: Colors.blue);
-  // static final _darkTheme = ThemeData(brightness: Brightness.dark);
-  // static final _blueTheme = ThemeData(scaffoldBackgroundColor: Colors.blue.shade50, primarySwatch: Colors.indigo);
+  @override
+  void initState() {
+    super.initState();
+    _themeManager.addListener(() {
+      setState(() {});
+    });
+  }
 
-  // // Chargement des themes
-  // void _loadTheme() async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   setState(() {
-  //     String? themeName = prefs.getString('theme_choice');
-  //     if (themeName == 'dark') _currentTheme = _darkTheme;
-  //     if (themeName == 'blue') _currentTheme = _blueTheme;
-  //   });
-  // }
+  @override
+  void dispose() {
+    _themeManager.removeListener(() {});
+    super.dispose();
+  }
 
-  // Sauvegarde et initialisations des themes
-  // void _setTheme(String name, ThemeData theme) async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   await prefs.setString('theme_choice', name);
-  //   setState(() {
-  //     _currentTheme = theme;
-  //   });
-  // }
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'SGCP App',
+      theme: _themeManager.currentTheme,
+      home: SignUpPage(themeManager: _themeManager),/*Scaffold(
+        body: AppInjection.navigationFlow.goThemeIntegration()
+      ),*/
+    );
+  }
+}
+
+
+
+
+
 
   // @override
   // Widget build(BuildContext context) {
   //   return MaterialApp(
   //     debugShowCheckedModeBanner: false,
   //     title: 'Integration App',
-  //     theme: _currentTheme, //ThemeData(primarySwatch: Colors.green),
+  //     theme: ThemeData(primarySwatch: Colors.green),
   //     // PAGE DE DÉPART : Theme Page
   //     home: Scaffold(
-  //       appBar: AppBar(
-  //         title: const Text(" config theme"),
-  //       ),
-  //       body: Center(
-  //         child: Column(
-  //           mainAxisAlignment: MainAxisAlignment.center,
-  //           children: [
-  //             ElevatedButton(onPressed: () => _setTheme('light', _lightTheme), child: const Text("Mode Claire")),
-  //             ElevatedButton(onPressed: () => _setTheme('dark', _darkTheme), child: const Text("Mode Sombre")),
-  //             ElevatedButton(onPressed: () => _setTheme('blue', _blueTheme), child: const Text("Mode blue")),
-  //           ],),
-  //       ),
-  //     )//AppInjection.navigationFlow.goThemeIntegration(),
+  //       body: AppInjection.navigationFlow.goThemeIntegration(),
+  //     ),
   //   );
   // }
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Integration App',
-      theme: ThemeData(primarySwatch: Colors.green),
-      // PAGE DE DÉPART : Theme Page
-      home: Scaffold(
-        body: AppInjection.navigationFlow.goThemeIntegration(),
-      ),
-    );
-  }
-}
+
+
+
+  // final ThemeManager _themeManager = ThemeManager();
+
+  // @override
+  // Widget build(BuildContext context) {
+  //   return ListenableBuilder(
+  //     listenable: _themeManager,
+  //     builder: (context, _) {
+  //       return MaterialApp(
+  //         theme: _themeManager.currentTheme,
+  //         home: Scaffold(
+  //           appBar: AppBar(title: const Text("Multi-Theme App")),
+  //           body: Center(
+  //             child: ElevatedButton(
+  //               onPressed: () => _themeManager.setTheme(AppThemes.blueWater),
+  //               child: const Text("Changer pour Blue Water"),
+  //             ),
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
+
+
+
+
+
