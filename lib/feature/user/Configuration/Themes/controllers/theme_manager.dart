@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Domaine/colors/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppearanceController {
@@ -38,6 +39,15 @@ class AppearanceController {
     language.value = value;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('lang', value);
+  }
+
+// Toggle light/dark 
+  void toggleTheme() { 
+    if (theme.value == 'nuit') { 
+      setTheme('light'); 
+    } else {
+      setTheme('nuit'); 
+    }
   }
 }
 
@@ -117,12 +127,4 @@ class AppearanceController {
 //     notifyListeners(); 
 //   }
 
-// // 🔁 Toggle light/dark 
-//   void toggleTheme() { 
-//     if (_themeMode == ThemeMode.dark) { 
-//       setTheme(ThemeMode.light); 
-//     } else {
-//       setTheme(ThemeMode.dark); 
-//     }
-//   }
 // }

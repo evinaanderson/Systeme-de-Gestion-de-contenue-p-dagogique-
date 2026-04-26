@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sgcp/feature/user/Configuration/Presentation/pages/config_theme.dart';
-import 'package:sgcp/feature/user/Configuration/Themes/app_theme.dart';
-import 'package:sgcp/feature/user/Configuration/Themes/theme_manager.dart';
-// import 'appearance_controller.dart';
-// import 'appearance_page.dart';
-// import 'app_theme.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Domaine/colors/app_theme.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
+import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,7 +27,8 @@ class MyApp extends StatelessWidget {
             return MaterialApp(
               debugShowCheckedModeBanner: false,
               theme: _getTheme(themeValue, fontValue),
-              home: const AppearancePage(),
+              // home: const AppearancePage(),home:
+              home: SignUpPage(controller: controller),//const AppearancePage(),
             );
           },
         );
@@ -129,6 +129,7 @@ class MyApp extends StatelessWidget {
 //   final controller = AppearanceController();
 
 //   ThemeData _getTheme() {
+
 //     switch (controller.theme) {
 //       case 'blueWater':
 //         return AppThemes.blueWater;
@@ -229,7 +230,7 @@ class MyApp extends StatelessWidget {
 
 // //   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 // //   // Initialisation des dépendances
-// //   AppInjection.init();
+// //   AppInjection.init();AppInjection.navigationFlow.goThemeIntegration(),
 
 // //   runApp(MyApp());
 // // }

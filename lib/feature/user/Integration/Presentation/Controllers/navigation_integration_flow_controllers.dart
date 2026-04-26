@@ -50,6 +50,8 @@ class NavigationIntegrationFlowControllers {
     List<UniversiteModelIntegration> universites,
     Map<String, Object?> config,
   ) {
+
+    // final universites = await universityRepositories.getAllUniversities();
     // final universites = await universityRepositories.getAllUniversities();
 
     return UserChooseUniversitiesPage(
@@ -124,7 +126,7 @@ class NavigationIntegrationFlowControllers {
   }
   //============================================================================
 
-  /// =====================     aller a AceuilUe   =============================
+  /// =====================     allergpdr a AceuilUe   =============================
   Widget finish(Map<String, dynamic> config) {
     // ------------    injection des dependences pour accueil     --------------
     InjectionUsecaseUe.init();

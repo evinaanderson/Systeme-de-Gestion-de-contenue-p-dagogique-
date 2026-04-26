@@ -4,9 +4,10 @@ import 'package:sgcp/feature/user/Integration/infrastructure/model/faculter_mode
 import 'package:sgcp/feature/user/Integration/infrastructure/model/universite_model_integration.dart';
 
 class UserChooseUniversitiesPage extends StatefulWidget {
-  final Function(List<FaculterModelIntegretion> faculters, Map<String, Object?> ) onAction;
+  final Function(List<FaculterModelIntegretion> faculters, Map<String, Object?>)
+  onAction;
 
-  final Map<String, Object?>  configurations;
+  final Map<String, Object?> configurations;
 
   final List<UniversiteModelIntegration> universites;
   final FaculterRepositories faculterRepositories;
@@ -16,7 +17,7 @@ class UserChooseUniversitiesPage extends StatefulWidget {
     required this.onAction,
     required this.universites,
     required this.configurations,
-    required this.faculterRepositories
+    required this.faculterRepositories,
   });
 
   @override
@@ -102,11 +103,7 @@ class _UserChooseUniversitiesPageState
                         overflow: TextOverflow.visible,
                       ),
                       items: widget.universites.map((u) {
-                        return DropdownMenuItem(
-        
-                          value: u,
-                          child: Text(u.nom)
-                        );
+                        return DropdownMenuItem(value: u, child: Text(u.nom));
                       }).toList(),
                       onChanged: (value) {
                         setState(() {
@@ -131,8 +128,10 @@ class _UserChooseUniversitiesPageState
                       ElevatedButton(
                         onPressed: selectedUniversity == null
                             ? null
-                            : () async{
-                                final faculters = await widget.faculterRepositories.getAllFaculter(selectedUniversity!.id);
+                            : () async {
+                                final faculters = await widget
+                                    .faculterRepositories
+                                    .getAllFaculter(selectedUniversity!.id);
                                 final config = {
                                   ...widget.configurations,
                                   'universite': selectedUniversity!,

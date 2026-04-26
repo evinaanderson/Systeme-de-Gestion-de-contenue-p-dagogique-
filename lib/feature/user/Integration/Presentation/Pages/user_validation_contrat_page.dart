@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 // import 'package:synergie_tech_doc/Features/User/LoadPage.dart';
 
 class UserValidationContratPage extends StatefulWidget {
-
   final Widget Function(Map<String, dynamic> configurations) onAction;
 
   final Map<String, dynamic> configurations;
@@ -12,7 +11,12 @@ class UserValidationContratPage extends StatefulWidget {
 
   // this.rgpd = ["en fin de pouvoir utiliser l'applicatio accepter les conditions d'utilisation","en fin de pouvoir utiliser l'applicatio accepter les conditions d'utilisation"]
 
-  const UserValidationContratPage({super.key, required this.onAction, required this.configurations, required this.rgpd});
+  const UserValidationContratPage({
+    super.key,
+    required this.onAction,
+    required this.configurations,
+    required this.rgpd,
+  });
 
   @override
   State<UserValidationContratPage> createState() =>
@@ -118,9 +122,7 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(16),
-                              child: Text(
-                                 widget.rgpd[0],
-                              ),
+                              child: Text(widget.rgpd[0]),
                             ),
                           ],
                         ),
@@ -151,9 +153,7 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(16),
-                              child: Text(
-                                widget.rgpd[1]
-                              ),
+                              child: Text(widget.rgpd[1]),
                             ),
                           ],
                         ),
@@ -173,15 +173,16 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                         child: const Text("Précédent"),
                       ),
                       ElevatedButton(
-                        onPressed:
-                            !(acceptUserTerms && acceptPolitqueConf)
+                        onPressed: !(acceptUserTerms && acceptPolitqueConf)
                             ? null
                             : () {
-                                Navigator.push(
+                                Navigator.pushAndRemoveUntil(
                                   context,
-                                  PageRouteBuilder(
-                                    pageBuilder: (_, __, ___) => widget.onAction(widget.configurations),
+                                  MaterialPageRoute(
+                                    builder: (c) =>
+                                        widget.onAction(widget.configurations),
                                   ),
+                                  (route) => false,
                                 );
                               },
                         child: const Text("Terminer"),

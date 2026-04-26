@@ -46,7 +46,7 @@ class _UserChooseThemePageState extends State<UserChooseThemePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       // 🔵 Fond de la page
-      backgroundColor: Colors.grey[200],
+      // backgroundColor: Colors.grey[200],
 
       body: Stack(
         children: [

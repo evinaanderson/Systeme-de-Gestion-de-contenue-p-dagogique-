@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sgcp/feature/user/Configuration/Themes/theme_manager.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
 // import 'appearance_controller.dart';
 
 class AppearancePage extends StatelessWidget {
