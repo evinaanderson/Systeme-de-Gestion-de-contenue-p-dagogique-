@@ -102,15 +102,15 @@ class _LoginPageState extends State<LoginPage> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 SocialLoginButton(
-                  iconPath: 'assets/images/logos/google.svg',
+                  iconPath: 'assets/images/google.svg',
                   onTap: () {},
                 ),
                 SocialLoginButton(
-                  iconPath: 'assets/images/logos/facebook.svg',
+                  iconPath: 'assets/images/facebook.svg',
                   onTap: () {},
                 ),
                 SocialLoginButton(
-                  iconPath: 'assets/images/logos/logos.svg',
+                  iconPath: 'assets/images/apple.svg',
                   onTap: () {},
                 ),
               ],

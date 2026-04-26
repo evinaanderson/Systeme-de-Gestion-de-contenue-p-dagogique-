@@ -10,6 +10,22 @@ class AppearancePage extends StatelessWidget {
     final controller = AppearanceController();
 
     return Scaffold(
+      // drawer: FutureBuilder(
+      //         future: Future.wait([
+      //           widget.usecaseUe.getInfosProfile(),
+      //           widget.usecaseUe.getInfosCompte(),
+      //           widget.usecaseUe.getAllCompte(),
+      //         ]),
+      //         builder: (context, snapshot) {
+      //           if (!snapshot.hasData) {
+      //             return const Drawer(
+      //               child: Center(child: CircularProgressIndicator()),
+      //             );
+      //           }
+      //           final data = snapshot.data as List;
+      //           return MyDrawer.hamburger(context, data[0], data[1], data[2]);
+      //         },
+      // ),
       appBar: AppBar(title: Text("Apparences")),
       body: ListView(
         children: [
