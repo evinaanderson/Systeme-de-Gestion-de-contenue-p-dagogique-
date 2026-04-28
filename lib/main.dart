@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/Domaine/colors/app_theme.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
+import 'package:sgcp/feature/user/Configuration/parametre_page.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
 
 
@@ -28,7 +29,7 @@ class MyApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               theme: _getTheme(themeValue, fontValue),
               // home: const AppearancePage(),home:
-              home: SignUpPage(controller: controller),//const AppearancePage(),
+              home:SignUpPage(controller: controller),//const AppearancePage(),
             );
           },
         );

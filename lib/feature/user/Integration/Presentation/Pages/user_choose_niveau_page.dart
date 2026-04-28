@@ -27,24 +27,25 @@ class _UserChooseNiveauPageState extends State<UserChooseNiveauPage> {
   //   "Master 1",
   //   "Master 2",
   // ];
-
   NiveauModelIntegraation? selectedNiveau;
 
   @override
   Widget build(BuildContext context) {
+  final theme = Theme.of(context);
+  final colors = theme.colorScheme;
     return Scaffold(
       // 🔵 Fond de la page
-      backgroundColor: Colors.grey[200],
 
       body: Stack(
         children: [
           /// 🎨 Background décoratif
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Color.fromARGB(255, 163, 221, 62),
-                  Color.fromARGB(255, 5, 194, 27),
+                  colors.surface,
+                  colors.secondary,
+                  colors.primary,
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,

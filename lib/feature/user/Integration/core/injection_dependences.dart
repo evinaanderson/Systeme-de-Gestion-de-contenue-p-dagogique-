@@ -1,5 +1,3 @@
-
-
 import 'package:sgcp/feature/user/Integration/Domaine/Repositories/integration_repositories.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Controllers/navigation_integration_flow_controllers.dart';
 import 'package:sgcp/feature/user/Integration/infrastructure/implementaion/integration_get_all_faculter.dart';

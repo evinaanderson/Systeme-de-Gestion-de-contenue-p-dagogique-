@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
+import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Drawer/drawer.dart';
 // import 'appearance_controller.dart';
 
 class AppearancePage extends StatelessWidget {
@@ -10,22 +11,7 @@ class AppearancePage extends StatelessWidget {
     final controller = AppearanceController();
 
     return Scaffold(
-      // drawer: FutureBuilder(
-      //         future: Future.wait([
-      //           widget.usecaseUe.getInfosProfile(),
-      //           widget.usecaseUe.getInfosCompte(),
-      //           widget.usecaseUe.getAllCompte(),
-      //         ]),
-      //         builder: (context, snapshot) {
-      //           if (!snapshot.hasData) {
-      //             return const Drawer(
-      //               child: Center(child: CircularProgressIndicator()),
-      //             );
-      //           }
-      //           final data = snapshot.data as List;
-      //           return MyDrawer.hamburger(context, data[0], data[1], data[2]);
-      //         },
-      // ),
+      drawer: MyDrawer.hamburger(context),
       appBar: AppBar(title: Text("Apparences")),
       body: ListView(
         children: [

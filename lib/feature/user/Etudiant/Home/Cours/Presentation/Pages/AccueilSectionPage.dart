@@ -84,22 +84,23 @@ class _SectionPageState extends State<SectionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: FutureBuilder(
-        future: Future.wait([
-          widget.usecaseUser.getInfosProfile(),
-          widget.usecaseUser.getInfosCompte(),
-          widget.usecaseUser.getAllCompte(),
-        ]),
-        builder: (context, snapshot) {
-          if (!snapshot.hasData) {
-            return const Drawer(
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
-          final data = snapshot.data as List;
-          return MyDrawer.hamburger(context, data[0], data[1], data[2]);
-        },
-      ),
+      drawer: MyDrawer.hamburger(context),
+      // FutureBuilder(
+      //   future: Future.wait([
+      //     widget.usecaseUser.getInfosProfile(),
+      //     widget.usecaseUser.getInfosCompte(),
+      //     widget.usecaseUser.getAllCompte(),
+      //   ]),
+      //   builder: (context, snapshot) {
+      //     if (!snapshot.hasData) {
+      //       return const Drawer(
+      //         child: Center(child: CircularProgressIndicator()),
+      //       );
+      //     }
+      //     final data = snapshot.data as List;
+      //     return MyDrawer.hamburger(context, data[0], data[1], data[2]);
+      //   },
+      // ),
 
       // IMPORTANT : SUPPRESSION PADDING GLOBAL
       body: CustomScrollView(
@@ -112,7 +113,6 @@ class _SectionPageState extends State<SectionPage> {
       elevation: 0,
       expandedHeight: 220,
       automaticallyImplyLeading: false,
-      backgroundColor: Colors.green,
 
       // HEADER QUAND COLLAPSE
       title: Text(

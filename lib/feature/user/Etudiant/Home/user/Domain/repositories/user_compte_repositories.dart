@@ -1,5 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/user/Domain/entite/user_compte.dart';
 
 abstract class UserCompteRepositories {
-  Future<List<Map<String, String>>> getAllCompte();
-  Future<Map<String, String>> getInfosCompte();
+  Future<List<UserCompte>> getAllCompte();
+  Future<UserCompte> getInfosCompte();
 }

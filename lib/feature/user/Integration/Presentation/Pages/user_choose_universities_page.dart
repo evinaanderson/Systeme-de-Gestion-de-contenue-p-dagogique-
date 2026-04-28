@@ -31,19 +31,22 @@ class _UserChooseUniversitiesPageState
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     return Scaffold(
       // Fond de la page
-      backgroundColor: Colors.grey[200],
-
       body: Stack(
         children: [
           // Background color de la page universitie
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Color.fromARGB(255, 163, 221, 62),
-                  Color.fromARGB(255, 5, 194, 27),
+                  
+                  colors.surface,
+                  colors.secondary,
+                  colors.primary,
+
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -58,7 +61,7 @@ class _UserChooseUniversitiesPageState
               padding: const EdgeInsets.all(20),
 
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: theme.colorScheme.surface,//Colors.white,
                 borderRadius: BorderRadius.circular(25),
 
                 // Ombre = effet flottant
@@ -85,33 +88,31 @@ class _UserChooseUniversitiesPageState
 
                   /// 🎓 ComboBox avec décor
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFE3F2FD), Color(0xFFBBDEFB)],
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          color: theme.colorScheme.surfaceVariant,
+                        ),
+                        child: DropdownButtonFormField<UniversiteModelIntegration>(
+                          dropdownColor: theme.colorScheme.surface,
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                          ),
+                          hint: Text(
+                            "Choisir une université",
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                          value: selectedUniversity,
+                          items: widget.universites.map((u) {
+                            return DropdownMenuItem(value: u, child: Text(u.nom));
+                          }).toList(),
+                          onChanged: (value) {
+                            setState(() {
+                              selectedUniversity = value;
+                            });
+                          },
+                        ),
                       ),
-                    ),
-                    child: DropdownButtonFormField<UniversiteModelIntegration>(
-                      value: selectedUniversity,
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                      ),
-                      hint: const Text(
-                        "Choisir une université",
-                        maxLines: 2,
-                        overflow: TextOverflow.visible,
-                      ),
-                      items: widget.universites.map((u) {
-                        return DropdownMenuItem(value: u, child: Text(u.nom));
-                      }).toList(),
-                      onChanged: (value) {
-                        setState(() {
-                          selectedUniversity = value;
-                        });
-                      },
-                    ),
-                  ),
 
                   const SizedBox(height: 30),
 

@@ -15,7 +15,8 @@ class InjectionUsecaseFile {
     final openFileRepo = OpenFileImpl();
     final likeDeLikeRepo = LikeDeLikeImpl();
     final fileGetAllRecentRepo = FileGetAllRecentImpl();
-    // final fileAllForSectionRepo = FileGetAllImpl(); // Réutilisé pour exemple
+    final fileGetAllImplemete = FileGetAllImplemete();
+    // final fileAllForSectionRepositories = FileGetAllImpl(); // Réutilisé pour exemple
     // final fileServiceRepo = FileGetAllImpl(); // Réutilisé pour exemple
 
     usecaseDataFile = UsecaseDataFile(
@@ -28,7 +29,8 @@ class InjectionUsecaseFile {
       openFileRepositories: openFileRepo,
       likeDeLikeRepositories: likeDeLikeRepo,
       fileGetAllRecentRepositories: fileGetAllRecentRepo,
-      // fileAllForSection: fileAllForSectionRepo,
+      fileGetAll:  fileGetAllImplemete,
+      // fileAllForSectionRepositories: fileAllForSectionRepo,
       // fileServiceRepositories: fileServiceRepo,
     );
   }

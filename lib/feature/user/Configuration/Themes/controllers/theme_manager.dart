@@ -43,10 +43,10 @@ class AppearanceController {
 
 // Toggle light/dark 
   void toggleTheme() { 
-    if (theme.value == 'nuit') { 
-      setTheme('light'); 
+    if (theme.value == 'bleu') { 
+      setTheme('bleu'); 
     } else {
-      setTheme('nuit'); 
+      setTheme('vert'); 
     }
   }
 }

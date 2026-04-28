@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import "package:flutter/material.dart";
 import 'package:sgcp/feature/user/Etudiant/Home/Cours/injection_cours.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/files/Presentation/Pages/accueil_file_page.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/groupe/Domain/Entite/groupes_entiter.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/ue/Presentation/Pages/acueil_ue_page.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/ue/injection_dependence_ue.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/user/injection_user_usercase.dart';
@@ -50,7 +52,6 @@ class NavigationIntegrationFlowControllers {
     List<UniversiteModelIntegration> universites,
     Map<String, Object?> config,
   ) {
-
     // final universites = await universityRepositories.getAllUniversities();
     // final universites = await universityRepositories.getAllUniversities();
 
@@ -121,13 +122,14 @@ class NavigationIntegrationFlowControllers {
         "Conditions d'utilisation ...",
         "Politique de confidentialité ...",
       ],
-      onAction: (config) => finish(config),
+      onAction: (config) => finish(selectedIndex: 0),
     );
   }
   //============================================================================
 
   /// =====================     allergpdr a AceuilUe   =============================
-  Widget finish(Map<String, dynamic> config) {
+  static Widget finish({int? selectedIndex}) {
+    selectedIndex ??= 0;
     // ------------    injection des dependences pour accueil     --------------
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
@@ -147,37 +149,37 @@ class NavigationIntegrationFlowControllers {
         icon: Icons.calendar_today,
         label: "Semestre 1",
         onPressed: (context) {
-        Navigator.push(
-          context, 
-          PageRouteBuilder(
-            pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
-          )
-        );
-      }, //=> usecaseUe.goToAddUePage(context),
+          Navigator.push(
+            context,
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
+            ),
+          );
+        }, //=> usecaseUe.goToAddUePage(context),
       ),
       FloatingBoutonsItemEntiter(
         icon: Icons.calendar_month,
         label: "Semestre 2",
         onPressed: (context) {
-        Navigator.push(
-          context, 
-          PageRouteBuilder(
-            pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
-          )
-        );
-      }, //=> usecaseUe.goToAddUePage(context),
+          Navigator.push(
+            context,
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
+            ),
+          );
+        }, //=> usecaseUe.goToAddUePage(context),
       ),
       FloatingBoutonsItemEntiter(
         icon: Icons.inventory,
         label: "Groupes",
         onPressed: (context) {
-        Navigator.push(
-          context, 
-          PageRouteBuilder(
-            pageBuilder: (_, __, ___) => usecaseGroupe.goToAddGroupePage(),
-          )
-        );
-      }, 
+          Navigator.push(
+            context,
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => usecaseGroupe.goToAddGroupePage(),
+            ),
+          );
+        },
       ),
       FloatingBoutonsItemEntiter(
         icon: Icons.history,
@@ -199,6 +201,7 @@ class NavigationIntegrationFlowControllers {
       usercaseExamens: usercaseExamens,
       usecaseUser: usecaseUser,
       usecaseCours: usecaseCours,
+      selectedIndex: selectedIndex!,
     );
   }
   //============================================================================
@@ -223,8 +226,21 @@ class NavigationIntegrationFlowControllers {
   }
 
   //============================================================================
-}
 
+  //=============  aller a la page des fichier depuis sousGrupe    ==============
+  Widget goFileOfSousGroupe(GroupesEntiter ge) {
+    InjectionUsecaseUe.init();
+    InjectionUsecaseFile.init();
+    final usecaseUe = InjectionUsecaseUe.usecaseUe;
+    final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+    return FilePage(
+      usecaseUe: usecaseUe,
+      ge: ge,
+      isGroupe: true,
+      usecaseDataFile: usecaseFile,
+    );
+  }
+}
 
 
                       // ElevatedButton(

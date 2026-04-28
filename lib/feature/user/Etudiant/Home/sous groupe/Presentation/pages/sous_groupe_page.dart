@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 // import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Appbar/AppBar.dart';
 // import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Boutons/my_floationg_buttons_ue.dart';
 import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Drawer/drawer.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/files/injection_dependence_file.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/groupe/Application/usecase/usecase_groupe.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/groupe/Domain/Entite/groupes_entiter.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/groupe/Presentation/Widgets/groupe_widget.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/user/Application/usecase_user.dart';
+import 'package:sgcp/feature/user/Integration/core/injection_dependences.dart';
 
 class SousGroupePage extends StatefulWidget {
   final UsecaseUser usecaseUser;
@@ -29,22 +31,23 @@ class _SousGroupePageState extends State<SousGroupePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: FutureBuilder(
-        future: Future.wait([
-          widget.usecaseUser.getInfosProfile(),
-          widget.usecaseUser.getInfosCompte(),
-          widget.usecaseUser.getAllCompte(),
-        ]),
-        builder: (context, snapshot) {
-          if (!snapshot.hasData) {
-            return const Drawer(
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
-          final data = snapshot.data as List;
-          return MyDrawer.hamburger(context, data[0], data[1], data[2]);
-        },
-      ),
+      drawer: MyDrawer.hamburger(context),
+      // FutureBuilder(
+      //   future: Future.wait([
+      //     widget.usecaseUser.getInfosProfile(),
+      //     widget.usecaseUser.getInfosCompte(),
+      //     widget.usecaseUser.getAllCompte(),
+      //   ]),
+      //   builder: (context, snapshot) {
+      //     if (!snapshot.hasData) {
+      //       return const Drawer(
+      //         child: Center(child: CircularProgressIndicator()),
+      //       );
+      //     }
+      //     final data = snapshot.data as List;
+      //     return MyDrawer.hamburger(context, data[0], data[1], data[2]);
+      //   },
+      // ),
 
       // IMPORTANT : SUPPRESSION PADDING GLOBAL
       body: CustomScrollView(
@@ -56,8 +59,6 @@ class _SousGroupePageState extends State<SousGroupePage> {
             elevation: 0,
             expandedHeight: 220,
             automaticallyImplyLeading: false,
-            backgroundColor: Colors.green,
-
             // HEADER QUAND COLLAPSE
             title: Text(
               "${widget.groupesEntiter.getTitre()}}",
@@ -173,12 +174,22 @@ class _SousGroupePageState extends State<SousGroupePage> {
 
   Future<Widget> getBodyWidget() async {
     return Column(
-      children: (await widget.usecaseGroupe.getAllSousGroupe(widget.groupesEntiter))
+      children: (
+
+        await widget.usecaseGroupe.getAllSousGroupe(widget.groupesEntiter))
           .map(
             (c) => GroupeWidget(
               groupe: c,
               usecaseGroupe: widget.usecaseGroupe,
-              onTap: () {},
+              onTap: () async {
+                AppInjection.init();
+                Navigator.push(
+                  context, 
+                  PageRouteBuilder(
+                    pageBuilder: (_, __, ___) => AppInjection.navigationFlow.goFileOfSousGroupe(widget.groupesEntiter),
+                  )
+                );
+              },
             ),
           )
           .toList(),

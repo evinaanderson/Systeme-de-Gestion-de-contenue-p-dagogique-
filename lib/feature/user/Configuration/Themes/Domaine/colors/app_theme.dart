@@ -17,7 +17,7 @@ class AppThemes {
   // =====================================================
   static ThemeData redFire = _baseTheme(
     primary: Colors.red.shade900,
-    secondary: Colors.orange,
+    secondary: const Color.fromARGB(255, 255, 149, 0),
     surface: Colors.red.shade50,
     fontFamily: 'Oswald',
     brightness: Brightness.light,
@@ -27,12 +27,13 @@ class AppThemes {
   // 🌿 GREEN FOREST
   // =====================================================
   static ThemeData greenForest = _baseTheme(
-    primary: Colors.green.shade800,
-    secondary: Colors.lime,
+    primary: Color.fromARGB(255, 5, 194, 27),//Colors.green.shade800,
+    secondary:  Color.fromARGB(255, 163, 221, 62),//Colors.lime,
     surface: Colors.green.shade50,
     fontFamily: 'Montserrat',
     brightness: Brightness.light,
   );
+
 
   // =====================================================
   // 🌕 YELLOW BLEACH
@@ -49,8 +50,8 @@ class AppThemes {
   // 🟣 PURPLE TOP
   // =====================================================
   static ThemeData purpleTop = _baseTheme(
-    primary: Colors.purple.shade700,
-    secondary: Colors.deepPurpleAccent,
+    primary: const Color.fromARGB(255, 158, 42, 208),
+    secondary: const Color.fromARGB(255, 181, 77, 255),
     surface: Colors.purple.shade50,
     fontFamily: 'Poppins',
     brightness: Brightness.light,

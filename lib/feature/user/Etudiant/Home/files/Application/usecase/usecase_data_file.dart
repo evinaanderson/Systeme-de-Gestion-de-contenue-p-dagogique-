@@ -1,47 +1,55 @@
 import 'package:flutter/material.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/Cours/Domain/Entite/cours_entiter.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/Examens/Domainr/Entite/examens_Entiter.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/files/Domain/Entite/file_entiter.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/files/Domain/repositories/file_repositories.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/files/Presentation/Pages/forms_update_file_page.dart';
-// // import 'package:open_filex/open_filex.dart';
-// import 'package:systeme_de_gestion_des_contenus_pedagogiques/feature/user/Home/files/Domain/Entite/file_entiter.dart';
-// import 'package:systeme_de_gestion_des_contenus_pedagogiques/feature/user/Home/files/Domain/repositories/file_repositories.dart';
-// // import 'package:systeme_de_gestion_des_contenus_pedagogiques/feature/user/Home/files/Domain/repositories/file_service_repositories.dart';
-// import 'package:systeme_de_gestion_des_contenus_pedagogiques/feature/user/Home/files/Presentation/Pages/forms_update_file_page.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/groupe/Domain/Entite/groupes_entiter.dart';
 
 class UsecaseDataFile {
-  FileGetAllForAttributsRepositories fileGetAllForRepositories;
-  // FileServiceRepositories fileServiceRepositories;
-  // FileAllForSection fileAllForSection;
-    // required this.fileAllForSection,
-    // required this.fileServiceRepositories,
 
-
-  FileAddRepositories fileAddRepositories;
-  FileLikeRepositories fileLikeRepositories;
-  FileDeleteRepositories fileDeleteRepositories;
-  FileUpdateRepositories fileUpdateRepositories;
-  ExportFileRepositories exportFileRepositories;
-  OpenFileRepositories openFileRepositories;
-  LikeDeLikeRepositories likeDeLikeRepositories;
-  FileGetAllRecentRepositories fileGetAllRecentRepositories;
-
+  final FileGetAllForAttributsRepositories fileGetAllForRepositories;
+  final FileAddRepositories fileAddRepositories;
+  final FileLikeRepositories fileLikeRepositories;
+  final FileDeleteRepositories fileDeleteRepositories;
+  final OpenFileRepositories openFileRepositories;
+  final ExportFileRepositories exportFileRepositories;
+  final FileUpdateRepositories fileUpdateRepositories;
+  final LikeDeLikeRepositories likeDeLikeRepositories;
+  final FileGetAllRecentRepositories fileGetAllRecentRepositories;
+  final GetAllFile fileGetAll;
 
   UsecaseDataFile({
     required this.fileGetAllForRepositories,
-    required this.exportFileRepositories,
     required this.fileAddRepositories,
-    required this.fileDeleteRepositories,
     required this.fileLikeRepositories,
+    required this.fileDeleteRepositories,
+    required this.openFileRepositories,
+    required this.exportFileRepositories,
     required this.fileUpdateRepositories,
     required this.likeDeLikeRepositories,
-    required this.openFileRepositories,
-    required this.fileGetAllRecentRepositories,
+    required this.fileGetAllRecentRepositories, 
+    required this.fileGetAll,
   });
 
   void openFile(FileEntite file) {
     openFileRepositories.openFile(file);
   }
+//=====================   optenir tout les fichier celon la caegories     ===================
 
+  Future<List<FileEntite>> getAllFileForSousGroupe(GroupesEntiter ge) async {
+    return fileGetAll.getAllFileForSousGroupe(ge);
+  }
+
+  Future<List<FileEntite>> getAllFileForExamens(ExamensEntiter exam) async {
+      return fileGetAll.getAllFileForExamens(exam);
+  }
+
+  Future<List<FileEntite>> getAllFileFo(Cours cour) async {
+    return fileGetAll.getAllFileForCours(cour);
+  }
+
+//===========================================================================================
   void likeFile(FileEntite file) {
     if (file.getIsLike()) {
       likeDeLikeRepositories.pushListLike(file);
@@ -67,9 +75,11 @@ class UsecaseDataFile {
     await fileUpdateRepositories.update(file);
     return;
   }
-  Future<List<FileEntite>> getAllRecent() async{
+
+  Future<List<FileEntite>> getAllRecent() async {
     return await fileGetAllRecentRepositories.getAllRecent();
   }
+
   Future<List<FileEntite>> getAllFavorite() async {
     return await fileLikeRepositories.getAllFileForLike();
   }
@@ -77,22 +87,54 @@ class UsecaseDataFile {
   List<FileEntite> filterFilesByType(List<FileEntite> files, String type) {
     switch (type.toLowerCase()) {
       case 'document':
-        return files.where((f) => f.getPath().endsWith('.pdf') || f.getPath().endsWith('.docx')).toList();
+        return files
+            .where(
+              (f) =>
+                  f.getPath().endsWith('.pdf') || f.getPath().endsWith('.docx'),
+            )
+            .toList();
       case 'audio':
-        return files.where((f) => f.getPath().endsWith('.mp3') || f.getPath().endsWith('.wav')).toList();
+        return files
+            .where(
+              (f) =>
+                  f.getPath().endsWith('.mp3') || f.getPath().endsWith('.wav'),
+            )
+            .toList();
+      case 'image':
+        return files
+            .where(
+              (f) =>
+                  f.getPath().endsWith('.jpeg') || f.getPath().endsWith('.png'),
+            )
+            .toList();
       case 'video':
-        return files.where((f) => f.getPath().endsWith('.mp4') || f.getPath().endsWith('.mov')).toList();
+        return files
+            .where(
+              (f) =>
+                  f.getPath().endsWith('.mp4') || f.getPath().endsWith('.mov'),
+            )
+            .toList();
       case 'archive':
-        return files.where((f) => f.getPath().endsWith('.zip') || f.getPath().endsWith('.rar')).toList();
+        return files
+            .where(
+              (f) =>
+                  f.getPath().endsWith('.zip') || f.getPath().endsWith('.rar'),
+            )
+            .toList();
       case 'autre':
-        return files.where((f) => !f.getPath().endsWith('.pdf') &&
-                                    !f.getPath().endsWith('.docx') &&
-                                    !f.getPath().endsWith('.mp3') &&
-                                    !f.getPath().endsWith('.wav') &&
-                                    !f.getPath().endsWith('.mp4') &&
-                                    !f.getPath().endsWith('.mov') &&
-                                    !f.getPath().endsWith('.zip') &&
-                                    !f.getPath().endsWith('.rar')).toList();
+        return files
+            .where(
+              (f) =>
+                  !f.getPath().endsWith('.pdf') &&
+                  !f.getPath().endsWith('.docx') &&
+                  !f.getPath().endsWith('.mp3') &&
+                  !f.getPath().endsWith('.wav') &&
+                  !f.getPath().endsWith('.mp4') &&
+                  !f.getPath().endsWith('.mov') &&
+                  !f.getPath().endsWith('.zip') &&
+                  !f.getPath().endsWith('.rar'),
+            )
+            .toList();
       default:
         return files;
     }

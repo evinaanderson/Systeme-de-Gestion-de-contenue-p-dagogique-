@@ -1,4 +1,6 @@
 
+import 'package:sgcp/feature/user/Etudiant/Home/user/Domain/entite/user_compte.dart';
+import 'package:sgcp/feature/user/Etudiant/Home/user/Domain/entite/user_profile.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/user/Domain/repositories/user_compte_repositories.dart';
 import 'package:sgcp/feature/user/Etudiant/Home/user/Domain/repositories/user_profile_repositories.dart';
 
@@ -11,15 +13,15 @@ class UsecaseUser {
     required this.userProfileRepositories,
   });
 
-  Future<List<Map<String, String>>> getAllCompte() async {
+  Future<List<UserCompte>> getAllCompte() async {
     return await userCompteRepositories.getAllCompte();
   }
 
-  Future<Map<String, dynamic>> getInfosCompte() async {
+  Future<UserCompte> getInfosCompte() async {
     return await userCompteRepositories.getInfosCompte();
   }
 
-  Future<Map<String, dynamic>> getInfosProfile() async {
+  Future<UserProfile> getInfosProfile() async {
     return await userProfileRepositories.getInfosUserProfile();
   }
 }
