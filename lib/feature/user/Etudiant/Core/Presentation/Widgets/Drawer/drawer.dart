@@ -75,26 +75,27 @@ class MyDrawer {
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         '${infosProfil.nomUser} ${infosProfil.prenomUser}',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.titleMedium?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white,
-                                        ),
+                                        style: theme.textTheme.titleMedium
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
                                         infosProfil.email,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.bodySmall?.copyWith(
-                                          color: Colors.white70,
-                                        ),
+                                        style: theme.textTheme.bodySmall
+                                            ?.copyWith(color: Colors.white70),
                                       ),
                                     ],
                                   ),
@@ -172,7 +173,9 @@ class MyDrawer {
                         (compte) => CheckboxListTile(
                           value: comptesSelection[compte.niveau] ?? false,
                           title: Text(compte.filliere),
-                          subtitle: Text('${compte.faculter} - ${compte.niveau}'),
+                          subtitle: Text(
+                            '${compte.faculter} - ${compte.niveau}',
+                          ),
                           onChanged: (bool? value) {
                             setState(() {
                               comptesSelection[compte.niveau] = value ?? false;
@@ -222,11 +225,25 @@ class MyDrawer {
                               ),
                             );
                           }
+                          if (item['text'] == 'Recent') {
+                            Navigator.push(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (_, __, ___) =>
+                                    NavigationIntegrationFlowControllers.finish(
+                                      selectedIndex: 3,
+                                    ),
+                              ),
+                            );
+                          }
                           if (item['text'] == 'Accueil') {
                             Navigator.push(
                               context,
                               PageRouteBuilder(
-                                pageBuilder: (_, __, ___) => NavigationIntegrationFlowControllers.finish(selectedIndex: 0),
+                                pageBuilder: (_, __, ___) =>
+                                    NavigationIntegrationFlowControllers.finish(
+                                      selectedIndex: 0,
+                                    ),
                               ),
                             );
                           }
@@ -234,7 +251,10 @@ class MyDrawer {
                             Navigator.push(
                               context,
                               PageRouteBuilder(
-                                pageBuilder: (_, __, ___) => NavigationIntegrationFlowControllers.finish(selectedIndex: 2),
+                                pageBuilder: (_, __, ___) =>
+                                    NavigationIntegrationFlowControllers.finish(
+                                      selectedIndex: 2,
+                                    ),
                               ),
                             );
                           }
@@ -242,7 +262,10 @@ class MyDrawer {
                             Navigator.push(
                               context,
                               PageRouteBuilder(
-                                pageBuilder: (_, __, ___) => NavigationIntegrationFlowControllers.finish(selectedIndex: 3),
+                                pageBuilder: (_, __, ___) =>
+                                    NavigationIntegrationFlowControllers.finish(
+                                      selectedIndex: 4,
+                                    ),
                               ),
                             );
                           }
@@ -270,9 +293,7 @@ class MyDrawer {
               },
             );
           } else {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
+            return Center(child: CircularProgressIndicator());
           }
         },
       ),

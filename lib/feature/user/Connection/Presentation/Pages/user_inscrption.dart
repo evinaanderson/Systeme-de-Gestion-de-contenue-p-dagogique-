@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/social_signup.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_connection.dart';
@@ -40,10 +41,15 @@ class _SignUpPageState extends State<SignUpPage> {
         title: const Text('S\'inscrire'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.brightness_6),
+            icon: const Icon(Icons.palette),
             onPressed: () {
-              widget.controller.toggleTheme();
-            },
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (_, __, ___) => AppearancePage(),
+                    ),
+                  );
+                },
           ),
         ],
       ),

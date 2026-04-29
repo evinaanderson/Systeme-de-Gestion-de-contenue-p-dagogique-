@@ -1,10 +1,14 @@
+import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/social_signup.dart';
-import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_universities_page.dart';
+import 'package:sgcp/feature/user/Integration/Domaine/Repositories/integration_repositories.dart';
+// import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_universities_page.dart';
 // import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
 // import 'package:sgcp/feature/user/Connection/Presentation/controllers/controllers_connection.dart';
 import 'package:sgcp/feature/user/Integration/core/injection_dependences.dart';
+import 'package:sgcp/feature/user/Integration/infrastructure/implementaion/integration_get_all_universiter.dart';
+import 'package:sgcp/feature/user/Integration/infrastructure/model/universite_model_integration.dart';
 
 class LoginPage extends StatefulWidget {
   final AppearanceController controller;
@@ -26,6 +30,18 @@ class _LoginPageState extends State<LoginPage> {
     });
   }
 
+  List<UniversiteModelIntegration> universites = [];
+
+  late UniversityRepositories universityRepo;
+
+  Future<void> loadingUniversites() async {
+    universityRepo = IntegrationGetAllUniversiter();
+    final data = await universityRepo.getAllUniversities();
+    setState(() {
+      universites = data;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,9 +50,12 @@ class _LoginPageState extends State<LoginPage> {
         title: const Text('Se connecter'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.brightness_6),
+            icon: const Icon(Icons.palette),
             onPressed: () {
-              widget.controller.toggleTheme();
+              Navigator.push(
+                context,
+                PageRouteBuilder(pageBuilder: (_, __, ___) => AppearancePage()),
+              );
             },
           ),
         ],
@@ -76,13 +95,16 @@ class _LoginPageState extends State<LoginPage> {
             ),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async  {
                 AppInjection.init();
+                await loadingUniversites();
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (_) => Scaffold(
-                      body: AppInjection.navigationFlow.goThemeIntegration(),
+                      body: AppInjection.navigationFlow.goUniversityIntegration(
+                        universites, {}
+                      ),
                     ),
                   ),
                 );

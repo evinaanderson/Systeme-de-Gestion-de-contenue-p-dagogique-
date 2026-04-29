@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               theme: _getTheme(themeValue, fontValue),
               // home: const AppearancePage(),home:
-              home:SignUpPage(controller: controller),//const AppearancePage(),
+              home: SignUpPage(controller: controller),//const AppearancePage(),
             );
           },
         );

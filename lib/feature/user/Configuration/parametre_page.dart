@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Presentation/widgets/section_title.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Presentation/widgets/tile.dart';
 
 class ParametrePage extends StatefulWidget {
   const ParametrePage({super.key});
@@ -11,16 +13,17 @@ class ParametrePage extends StatefulWidget {
 class _ParametrePageState extends State<ParametrePage> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFF0E1621),
+      // backgroundColor: const Color(0xFF0E1621),
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             pinned: true,
             expandedHeight: 280,
-            backgroundColor: Colors.transparent,
+            // backgroundColor: Colors.transparent,
             elevation: 0,
-            leading: const BackButton(color: Colors.white),
+            // leading: ,
             actions: [
               IconButton(
                 icon: const Icon(Icons.more_vert, color: Colors.white),
@@ -40,7 +43,7 @@ class _ParametrePageState extends State<ParametrePage> {
                   children: [
                     // IMAGE BACKGROUND
                     Image.asset(
-                      "assets/images/default_user.png",
+                      'assets/images/IMG-20260425-WA0026.jpg',
                       fit: BoxFit.cover,
                     ),
 
@@ -65,7 +68,7 @@ class _ParametrePageState extends State<ParametrePage> {
                                 CircleAvatar(
                                   radius: 50,
                                   backgroundImage: const AssetImage(
-                                    "assets/images/default_user.png",
+                                    'assets/images/IMG-20260425-WA0026.jpg',
                                   ),
                                 ),
 
@@ -76,7 +79,7 @@ class _ParametrePageState extends State<ParametrePage> {
                                   child: Container(
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: Colors.blue,
+                                      color: theme.colorScheme.secondary,
                                     ),
                                     child: IconButton(
                                       icon: const Icon(
@@ -110,10 +113,7 @@ class _ParametrePageState extends State<ParametrePage> {
                           // STATUS
                           Opacity(
                             opacity: percent,
-                            child: const Text(
-                              "en ligne",
-                              style: TextStyle(color: Colors.white70),
-                            ),
+                            child: const Text("en ligne"),
                           ),
                         ],
                       ),
@@ -127,7 +127,7 @@ class _ParametrePageState extends State<ParametrePage> {
                         opacity: 1 - percent,
                         child: const Text(
                           "anderson",
-                          style: TextStyle(color: Colors.white, fontSize: 18),
+                          style: TextStyle(fontSize: 18),
                         ),
                       ),
                     ),
@@ -140,33 +140,85 @@ class _ParametrePageState extends State<ParametrePage> {
           // CONTENU
           SliverList(
             delegate: SliverChildListDelegate([
-              _sectionDivider(),
-              _tile(Icons.person, "Nom d'utilisateur", "anderson"),
-              _tile(Icons.phone, "+237 6 40 02 81 64", "Téléphone"),
-              _tile(Icons.info, "Aucune", "Bio"),
-              _sectionDivider(),
-              _tile(Icons.person, "Nom d'utilisateur", "anderson"),
-              _tile(Icons.phone, "+237 6 40 02 81 64", "Téléphone"),
-              _tile(Icons.info, "Aucune", "Bio"),
-              _sectionDivider(),
-              _tile(Icons.person, "Nom d'utilisateur", "anderson"),
-              _tile(Icons.phone, "+237 6 40 02 81 64", "Téléphone"),
-              _tile(Icons.info, "Aucune", "Bio"),
-              _sectionDivider(),
-              _tile(Icons.person, "Nom d'utilisateur", "anderson"),
-              _tile(Icons.phone, "+237 6 40 02 81 64", "Téléphone"),
-              _tile(Icons.info, "Aucune", "Bio"),
-              _sectionDivider(),
-              _tile(
-                Icons.warning,
-                "Numéro toujours valide ?",
-                "Vérifiez votre numéro",
+              SectionTiTle.buildSectionTitle('Informations personnelles',context),
+              Tile.buildListTile(
+                icon: Icons.person,
+                title: 'Nom d’utilisateur',
+                onTap: () {},
+                subtitle: 'Modifier ses infos de personnel',
+                context: context
               ),
-              _tile(Icons.cake, "Ajoutez votre anniversaire", ""),
-              _tile(
-                Icons.devices,
-                "Appareils",
-                "Connecté sur plusieurs appareils",
+              Tile.buildListTile(
+                icon: Icons.switch_account,
+                title: 'changer de Compte',
+                onTap: () {},
+                subtitle: 'Se connecter a un autre compte',
+                context: context
+              ),
+              Tile.buildListTile(
+                icon:Icons.system_update_alt,
+                title: 'Mettre a niveau',
+                onTap: () {},
+                subtitle: 'Rechercher et mettre a niveau differents unite d\'enseignement ',
+                context: context
+              ),
+              Tile.buildListTile(
+                icon: Icons.add_circle_outline_rounded,
+                title: 'Ajouter des information',
+                onTap: () {},
+                subtitle: 'date naissance, genre, bio, lieu de resident',
+                context: context
+              ),
+              SectionTiTle.buildSectionTitle('Theme et apparences', context),
+              Tile.buildListTile(
+                icon: Icons.palette_sharp,
+                title: 'Apparence',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (_, __, ___) => AppearancePage(),
+                    ),
+                  );
+                },
+                subtitle: 'theme de Couleur, Police et langue',
+                context: context
+              ),
+              Tile.buildListTile(
+                icon: Icons.language_rounded,
+                title: 'langue',
+                onTap: () {},
+                subtitle: 'Changer de langue',
+                context: context
+              ),
+              SectionTiTle.buildSectionTitle('Sécurité et vérification', context),
+              Tile.buildListTile(
+                icon: Icons.policy,
+                title: 'politique d\'utilisation  et confidentiallite',
+                onTap: () {},
+                subtitle: 'passe a revue la politique d\'utilisation et de confidentialite',
+                context: context
+              ),
+              Tile.buildListTile(
+                icon: Icons.help,
+                title: 'Poser une question',
+                onTap: () {},
+                subtitle: 'contacter un develloppeur',
+                context: context
+              ),
+              Tile.buildListTile(
+                icon: Icons.auto_stories_rounded,
+                title: 'Aide et mode d\'emploi',
+                onTap: () {},
+                subtitle: 'contacter un develloppeur',
+                context: context
+              ),
+              Tile.buildListTile(
+                icon: Icons.system_update,
+                title: 'Recherche et mises a jours',
+                onTap: () {},
+                subtitle: 'rechercher des mise a jour de l\'application',
+                context: context
               ),
             ]),
           ),
@@ -174,181 +226,4 @@ class _ParametrePageState extends State<ParametrePage> {
       ),
     );
   }
-
-  Widget _sectionDivider() {
-    return Container(
-      height: 12,
-      color: const Color(0xFF0B141A), // fond plus foncé (interligne)
-    );
-  }
-
-  Widget _tile(IconData icon, String title, String subtitle) {
-    return Container(
-      color: const Color(0xFF17212B),
-      child: ListTile(
-        leading: Icon(icon, color: Colors.white70),
-        title: Text(title, style: const TextStyle(color: Colors.white)),
-        subtitle: subtitle.isNotEmpty
-            ? Text(subtitle, style: const TextStyle(color: Colors.white54))
-            : null,
-        onTap: () {
-          Navigator.push(
-            context,
-            PageRouteBuilder(pageBuilder: (_, __, ___) => AppearancePage()),
-          );
-        },
-      ),
-    );
-  }
-
-  // @override
-  // Widget build(BuildContext context) {
-  //   return Scaffold(
-  //     body: CustomScrollView(
-  //       slivers: [
-  //         SliverAppBar(
-  //           pinned: true,
-  //           expandedHeight: 200,
-  //           backgroundColor: Colors.redAccent,
-  //           flexibleSpace: FlexibleSpaceBar(
-  //             title: const Text('anderson'),
-  //             background: Stack(
-  //               children: [
-  //                 Container(color: Colors.redAccent),
-  //                 Positioned(
-  //                   bottom: 16,
-  //                   left: 16,
-  //                   child: Row(
-  //                     children: [
-  //                       CircleAvatar(
-  //                         radius: 40,
-  //                         backgroundImage: AssetImage(
-  //                           'assets/images/IMG-20260425-WA0026.jpg',
-  //                         ),
-  //                       ),
-  //                       const SizedBox(width: 16),
-  //                       IconButton(
-  //                         onPressed: () {
-  //                           // Action éditer
-  //                         },
-  //                         icon: const Icon(Icons.edit, color: Colors.white),
-  //                       ),
-  //                     ],
-  //                   ),
-  //                 ),
-  //               ],
-  //             ),
-  //           ),
-  //           actions: [
-  //             IconButton(
-  //               icon: const Icon(Icons.more_vert),
-  //               onPressed: () {
-  //                 // Menu trois points
-  //               },
-  //             ),
-  //           ],
-  //         ),
-  //         SliverList(
-  //           delegate: SliverChildListDelegate([
-  //             _buildSectionTitle('Informations personnelles'),
-  //             _buildListTile(
-  //               icon: Icons.person,
-  //               title: 'Nom d’utilisateur',
-  //               onTap: () {},
-  //               subtitle: 'Modifier ses infos de personnel',
-  //             ),
-  //             _buildListTile(
-  //               icon: Icons.person,
-  //               title: 'changer de Compte',
-  //               onTap: () {},
-  //               subtitle: 'Se connecter a un autre et trouver d\'autre contenu',
-  //             ),
-  //             _buildListTile(
-  //               icon: Icons.phone,
-  //               title: 'Téléphone',
-  //               onTap: () {},
-  //               subtitle: '+237 6 40 02 81 64',
-  //             ),
-  //             _buildListTile(
-  //               icon: Icons.info_outline,
-  //               title: 'Bio',
-  //               onTap: () {},
-  //               subtitle: 'Aucune',
-  //             ),
-  //             _buildSectionTitle('Theme et apparences'),
-  //             _buildListTile(
-  //               icon: Icons.palette_sharp,
-  //               title: 'Apparence',
-  //               onTap: () {
-  //                 Navigator.push(
-  //                   context,
-  //                   PageRouteBuilder(
-  //                     pageBuilder: (_, __, ___) => AppearancePage(),
-  //                   ),
-  //                 );
-  //               },
-  //               subtitle: 'theme de Couleur, Police et langue',
-  //             ),
-  //             _buildListTile(
-  //               icon: Icons.language_rounded,
-  //               title: 'langue',
-  //               onTap: () {},
-  //               subtitle: 'Changer de langue',
-  //             ),
-  //             _buildSectionTitle('Sécurité et vérification'),
-  //             _buildListTile(
-  //               icon: Icons.warning_amber_outlined,
-  //               title: 'Numéro de téléphone',
-  //               onTap: () {},
-  //               subtitle: '+237 6 40 02 81 64 est toujours votre numéro ?',
-  //             ),
-  //             _buildListTile(
-  //               icon: Icons.cake,
-  //               title: 'Anniversaire',
-  //               onTap: () {},
-  //               subtitle: 'Ajoutez votre anniversaire',
-  //             ),
-  //             _buildListTile(
-  //               icon: Icons.devices,
-  //               title: 'Appareils',
-  //               onTap: () {},
-  //               subtitle: 'Vous êtes également connecté sur 15U780-...',
-  //             ),
-  //           ]),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-
-  // Widget _buildSectionTitle(String title) {
-  //   return Container(
-  //     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-  //     color: Colors.grey.shade800,
-  //     child: Text(
-  //       title,
-  //       style: const TextStyle(
-  //         color: Colors.white70,
-  //         fontWeight: FontWeight.bold,
-  //       ),
-  //     ),
-  //   );
-  // }
-
-  // Widget _buildListTile({
-  //   required IconData icon,
-  //   required String title,
-  //   required String subtitle,
-  //   required Function() onTap,
-  // }) {
-  //   return Container(
-  //     color: Colors.grey.shade900,
-  //     child: ListTile(
-  //       leading: Icon(icon, color: Colors.white70),
-  //       title: Text(title, style: const TextStyle(color: Colors.white)),
-  //       subtitle: Text(subtitle, style: const TextStyle(color: Colors.white54)),
-  //       onTap: onTap,
-  //     ),
-  //   );
-  // }
 }

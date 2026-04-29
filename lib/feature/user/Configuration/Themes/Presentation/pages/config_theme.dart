@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:path/path.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
 import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Drawer/drawer.dart';
 // import 'appearance_controller.dart';
@@ -15,23 +16,27 @@ class AppearancePage extends StatelessWidget {
       appBar: AppBar(title: Text("Apparences")),
       body: ListView(
         children: [
-          _section("Thème"),
+          _section("Thème", context),
 
           _themeTile("💦  Bleu mere", "bleu", Colors.blue),
           _themeTile("🔥  Rouge Feu", "rouge", Colors.red),
           _themeTile("🌿  Vert foret", "vert", Colors.green),
           _themeTile("🌕  Orange plage", "orange", Colors.orange),
-          _themeTile("🟣  Violet Top", "purple", const Color.fromARGB(255, 233, 34, 239)),
+          _themeTile(
+            "🟣  Violet Top",
+            "purple",
+            const Color.fromARGB(255, 233, 34, 239),
+          ),
           _themeTile("🌙  Nuit", "nuit", Colors.grey),
           _themeTile("🌞  Light", "light", Color.fromARGB(255, 108, 104, 104)),
 
-          _section("Police"),
+          _section("Police", context),
 
           _fontTile("Poppins"),
           _fontTile("Roboto"),
           _fontTile("Montserrat"),
 
-          _section("Langue"),
+          _section("Langue", context),
 
           _langTile("Français", "fr"),
           _langTile("English", "en"),
@@ -42,14 +47,13 @@ class AppearancePage extends StatelessWidget {
 
   // ================= UI =================
 
-  Widget _section(String text) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontWeight: FontWeight.bold
-        ),
+  Widget _section(String text, BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      color: theme.colorScheme.surfaceVariant.withOpacity(0.95),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
       ),
     );
   }
@@ -95,7 +99,6 @@ class AppearancePage extends StatelessWidget {
 
   Widget _langTile(String title, String value) {
     final controller = AppearanceController();
-
     return ValueListenableBuilder(
       valueListenable: controller.language,
       builder: (_, current, __) {

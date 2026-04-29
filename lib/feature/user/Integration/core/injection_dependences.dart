@@ -6,7 +6,7 @@ import 'package:sgcp/feature/user/Integration/infrastructure/implementaion/integ
 import 'package:sgcp/feature/user/Integration/infrastructure/implementaion/integration_get_all_universiter.dart';
 
 class AppInjection {
-  static late UniversityRepositories universityRepo;
+  static late UniversityRepositories universityRepo;  
   static late FaculterRepositories faculterRepo;
   static late FilliereRepositories filliereRepo;
   static late NiveauRepositories niveauRepo;
