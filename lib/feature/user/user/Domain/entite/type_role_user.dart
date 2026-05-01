@@ -1,0 +1,7 @@
+enum TypeRoleUser {
+  ETUDIANT,
+  ENSEIGNANT,
+  DELEGUE,
+  RESP_PEDAGO,
+  ADMIN,
+}

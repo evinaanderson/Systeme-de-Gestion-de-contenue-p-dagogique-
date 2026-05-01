@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:path/path.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
-import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Drawer/drawer.dart';
+import 'package:sgcp/feature/user/Core/Presentation/Widgets/Drawer/drawer.dart';
 // import 'appearance_controller.dart';
 
 class AppearancePage extends StatelessWidget {
@@ -13,7 +13,15 @@ class AppearancePage extends StatelessWidget {
 
     return Scaffold(
       drawer: MyDrawer.hamburger(context),
-      appBar: AppBar(title: Text("Apparences")),
+      appBar: AppBar(
+        title: Text("Apparences"),
+        leading: SvgPicture.asset(
+          
+          'assets/images/logos/logo1.svg',
+          // width: 40,
+          // height: 40,
+          ),
+        ),
       body: ListView(
         children: [
           _section("Thème", context),
@@ -36,10 +44,8 @@ class AppearancePage extends StatelessWidget {
           _fontTile("Roboto"),
           _fontTile("Montserrat"),
 
-          _section("Langue", context),
+          
 
-          _langTile("Français", "fr"),
-          _langTile("English", "en"),
         ],
       ),
     );

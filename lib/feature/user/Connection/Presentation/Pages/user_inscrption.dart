@@ -1,10 +1,10 @@
-import 'package:firebase_auth/firebase_auth.dart';
+// import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/connection_conf.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/social_signup.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_connection.dart';
-import 'package:sgcp/feature/user/Connection/Presentation/controllers/controllers_connection.dart';
 // ==========================
 // SIGN UP PAGE
 // ==========================
@@ -39,14 +39,20 @@ class _SignUpPageState extends State<SignUpPage> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('S\'inscrire'),
+        leading: SvgPicture.asset(
+                'assets/images/logos/logo1.svg',
+                // width: 40,
+                // height: 40,
+                fit: BoxFit.contain,
+              ),
         actions: [
           IconButton(
             icon: const Icon(Icons.palette),
             onPressed: () {
                   Navigator.push(
                     context,
-                    PageRouteBuilder(
-                      pageBuilder: (_, __, ___) => AppearancePage(),
+                    MaterialPageRoute(
+                      builder: (_) => ConnectionConf(),
                     ),
                   );
                 },
@@ -128,15 +134,15 @@ class _SignUpPageState extends State<SignUpPage> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 SocialLoginButton(
-                  iconPath: 'assets/images/google.svg',
+                  iconPath: 'assets/images/logos/google.svg',
                   onTap: () {},
                 ),
                 SocialLoginButton(
-                  iconPath: 'assets/images/facebook.svg',
+                  iconPath: 'assets/images/logos/facebook.svg',
                   onTap: () {},
                 ),
                 SocialLoginButton(
-                  iconPath: 'assets/images/apple.svg',
+                  iconPath: 'assets/images/logos/apple.svg',
                   onTap: () {},
                 ),
               ],

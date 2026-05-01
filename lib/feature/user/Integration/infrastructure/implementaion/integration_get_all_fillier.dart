@@ -5,6 +5,6 @@ import 'package:sgcp/feature/user/Integration/infrastructure/model/filliere_mode
 class IntegrationGetAllFillier implements FilliereRepositories{
   @override
   Future<List<FilliereModelIntegration>> getAlFilliere(int id) async{
-    return [ FilliereModelIntegration(nom:"Universiter Ebolowa", id: 1, description: "situer dans la region du sud"), FilliereModelIntegration(nom: "Universiter Yaounde", id: 2, description: "situer au nord"), FilliereModelIntegration(nom: "Universiter Maroua", id: 6, description: "situer au centre du pays")];
+    return [ FilliereModelIntegration(nom:"Technologie de l'information et de la communication", id: 1, description: "physique appliquer"), FilliereModelIntegration(nom: "Geoscience", id: 2, description: "situer au nord"), FilliereModelIntegration(nom: "Rose", id: 6, description: "situer au centre du pays")];
   }
 }

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-// import 'package:shared_preferences/shared_preferences.dart';
-// import 'package:synergie_tech_doc/Features/User/LoadPage.dart';
-
+import 'package:flutter_svg/svg.dart';
 class UserValidationContratPage extends StatefulWidget {
   final Widget Function(Map<String, dynamic> configurations) onAction;
 
@@ -56,144 +54,153 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
 
           /// Carte flottante
           Center(
-            child: Container(
-              width: 320,
-              padding: const EdgeInsets.all(20),
-
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(25),
-
-                // Ombre = effet flottant
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              //  Conditions general d'utilisation
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  /// Titre
-                  const Text(
-                    "condition et politique d'utilisation",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-
-                  const SizedBox(height: 25),
-
-                  /// 🎓 ComboBox avec décor
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFE3F2FD), Color(0xFFBBDEFB)],
-                      ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children:[
+                Container(
+                    child: SvgPicture.asset(
+                    'assets/images/logos/logo2.svg',
+                    width: 200,
+                    height: 200,
                     ),
-                    child: Column(
-                      // =============================   Conditions d'utilisation   ====================
-                      children: [
-                        CheckboxListTile(
-                          title: const Text(
-                            "Accepter conditions d'utilisation",
-                          ),
-                          value: acceptUserTerms,
-                          onChanged: (value) {
-                            setState(() {
-                              acceptUserTerms = value!;
-                            });
-                          },
-                        ),
-                        ExpansionTile(
-                          title: Text("condition d'utilisation"),
-                          onExpansionChanged: (bool expanded) {
-                            setState(() {
-                              _isExpanded = expanded;
-                            });
-                          },
-                          trailing: Icon(
-                            _isExpanded
-                                ? Icons.arrow_drop_up
-                                : Icons.arrow_drop_up,
-                          ),
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Text(widget.rgpd[0]),
-                            ),
-                          ],
-                        ),
-                        //  =========================== Politique de Confidentialiter   ===================
-                        CheckboxListTile(
-                          title: const Text(
-                            "Accepter Politique de Confidentialiter",
-                          ),
-                          value: acceptPolitqueConf,
-                          onChanged: (value) {
-                            setState(() {
-                              acceptPolitqueConf = value!;
-                            });
-                          },
-                        ),
-                        ExpansionTile(
-                          title: Text("Politique de Confidentialiter"),
-                          onExpansionChanged: (bool expanded) {
-                            setState(() {
-                              _isExpanded = expanded;
-                            });
-                          },
-                          trailing: Icon(
-                            _isExpanded
-                                ? Icons.arrow_drop_up
-                                : Icons.arrow_drop_up,
-                          ),
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Text(widget.rgpd[1]),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 30),
-                  //  =====================  Les Bouttons ==============================
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                        child: const Text("Précédent"),
-                      ),
-                      ElevatedButton(
-                        onPressed: !(acceptUserTerms && acceptPolitqueConf)
-                            ? null
-                            : () {
-                                Navigator.pushAndRemoveUntil(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (c) =>
-                                        widget.onAction(widget.configurations),
-                                  ),
-                                  (route) => false,
-                                );
-                              },
-                        child: const Text("Terminer"),
+                ),
+                const SizedBox(height: 30),
+                Container(
+                  width: 320,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color:  theme.colorScheme.surface,
+                    borderRadius: BorderRadius.circular(25),
+                    // Ombre = effet flottant
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
                       ),
                     ],
                   ),
-                ],
-              ),
-            ),
+                  //  Conditions general d'utilisation
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      /// Titre
+                      const Text(
+                        "condition et politique d'utilisation",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+
+                      const SizedBox(height: 25),
+
+                      ///  ComboBox avec décor
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          gradient: LinearGradient(
+                            colors: [Color(0xFFE3F2FD),colors.surfaceVariant, colors.secondary,],
+                          ),
+                        ),
+                        child: Column(
+                          // =============================   Conditions d'utilisation   ====================
+                          children: [
+                            CheckboxListTile(
+                              title: const Text(
+                                "Accepter conditions d'utilisation",
+                              ),
+                              value: acceptUserTerms,
+                              onChanged: (value) {
+                                setState(() {
+                                  acceptUserTerms = value!;
+                                });
+                              },
+                            ),
+                            ExpansionTile(
+                              title: Text("condition d'utilisation"),
+                              onExpansionChanged: (bool expanded) {
+                                setState(() {
+                                  _isExpanded = expanded;
+                                });
+                              },
+                              trailing: Icon(
+                                _isExpanded
+                                    ? Icons.arrow_drop_up
+                                    : Icons.arrow_drop_up,
+                              ),
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Text(widget.rgpd[0]),
+                                ),
+                              ],
+                            ),
+                            //  =========================== Politique de Confidentialiter   ===================
+                            CheckboxListTile(
+                              title: const Text(
+                                "Accepter Politique de Confidentialiter",
+                              ),
+                              value: acceptPolitqueConf,
+                              onChanged: (value) {
+                                setState(() {
+                                  acceptPolitqueConf = value!;
+                                });
+                              },
+                            ),
+                            ExpansionTile(
+                              title: Text("Politique de Confidentialiter"),
+                              onExpansionChanged: (bool expanded) {
+                                setState(() {
+                                  _isExpanded = expanded;
+                                });
+                              },
+                              trailing: Icon(
+                                _isExpanded
+                                    ? Icons.arrow_drop_up
+                                    : Icons.arrow_drop_up,
+                              ),
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Text(widget.rgpd[1]),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 30),
+                      //  =====================  Les Bouttons ==============================
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          ElevatedButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: const Text("Précédent"),
+                          ),
+                          ElevatedButton(
+                            onPressed: !(acceptUserTerms && acceptPolitqueConf)
+                                ? null
+                                : () {
+                                    Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (c) =>
+                                            widget.onAction(widget.configurations),
+                                      ),
+                                      (route) => false,
+                                    );
+                                  },
+                            child: const Text("Terminer"),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+            ),])
           ),
         ],
       ),

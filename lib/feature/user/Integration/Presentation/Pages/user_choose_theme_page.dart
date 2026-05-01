@@ -66,7 +66,14 @@ class _UserChooseThemePageState extends State<UserChooseThemePage> {
               ),
             ),
           ),
+          Container(
+            child: Image.asset(
+              'assets/images/logos/logo2.png',
+              width: 100,
+              height: 100,
 
+              ),
+          ),
           /// Carte flottante
           Center(
             child: Container(
@@ -74,7 +81,7 @@ class _UserChooseThemePageState extends State<UserChooseThemePage> {
               padding: const EdgeInsets.all(20),
 
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(25),
 
                 // Ombre = effet flottant

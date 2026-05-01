@@ -2,18 +2,20 @@ import 'dart:io';
 import 'dart:convert';
 
 import "package:flutter/material.dart";
-import 'package:sgcp/feature/user/Etudiant/Home/Cours/injection_cours.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/files/Presentation/Pages/accueil_file_page.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/groupe/Domain/Entite/groupes_entiter.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/ue/Presentation/Pages/acueil_ue_page.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/ue/injection_dependence_ue.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/user/injection_user_usercase.dart';
+import 'package:sgcp/feature/user/Home/Cours/Domain/Entite/cours_entiter.dart';
+import 'package:sgcp/feature/user/Home/Cours/injection_cours.dart';
+import 'package:sgcp/feature/user/Home/Examens/Domainr/Entite/examens_Entiter.dart';
+import 'package:sgcp/feature/user/Home/files/Presentation/Pages/accueil_file_page.dart';
+import 'package:sgcp/feature/user/Home/groupe/Domain/Entite/groupes_entiter.dart';
+import 'package:sgcp/feature/user/Home/ue/Presentation/Pages/acueil_ue_page.dart';
+import 'package:sgcp/feature/user/Home/ue/injection_dependence_ue.dart';
+import 'package:sgcp/feature/user/user/injection_user_usercase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/Examens/injection_usecase_examens.dart';
-import 'package:sgcp/feature/user/Etudiant/Core/Domaine/Entite/floating_boutons_Item_entiter.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/files/injection_dependence_file.dart';
-import 'package:sgcp/feature/user/Etudiant/Home/groupe/injection_dependence_groupe.dart';
+import 'package:sgcp/feature/user/Home/Examens/injection_usecase_examens.dart';
+import 'package:sgcp/feature/user/Core/Domaine/Entite/floating_boutons_Item_entiter.dart';
+import 'package:sgcp/feature/user/Home/files/injection_dependence_file.dart';
+import 'package:sgcp/feature/user/Home/groupe/injection_dependence_groupe.dart';
 import 'package:sgcp/feature/user/Integration/Domaine/Repositories/integration_repositories.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_faculter_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_filliere_page.dart';
@@ -38,14 +40,14 @@ class NavigationIntegrationFlowControllers {
     required this.universityRepositories,
   });
 
-  Widget goThemeIntegration() {
-    return UserChooseThemePage(
-      polices: ["Poppins", "Roboto", "Arial"],
-      universityRepositories: universityRepositories,
-      onAction: (universites, config) =>
-          goUniversityIntegration(universites, config),
-    );
-  }
+  // Widget goThemeIntegration() {
+  //   return UserChooseThemePage(
+  //     polices: ["Poppins", "Roboto", "Arial"],
+  //     universityRepositories: universityRepositories,
+  //     onAction: (universites, config) =>
+  //         goUniversityIntegration(universites, config),
+  //   );
+  // }
 
   /// =======================     aller a Université   ============================
   Widget goUniversityIntegration(
@@ -235,11 +237,86 @@ class NavigationIntegrationFlowControllers {
     final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
     return FilePage(
       usecaseUe: usecaseUe,
-      ge: ge,
-      isGroupe: true,
       usecaseDataFile: usecaseFile,
+      fetchFiles: () => usecaseFile.getAllFileForSousGroupe(ge),
     );
   }
+
+  Widget goFileCours(Cours c) {
+    InjectionUsecaseUe.init();
+    InjectionUsecaseFile.init();
+    final usecaseUe = InjectionUsecaseUe.usecaseUe;
+    final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+    return FilePage(
+      usecaseUe: usecaseUe,
+      usecaseDataFile: usecaseFile,
+      fetchFiles: () => usecaseFile.getAllFileForCours(c),
+    );
+  }
+
+  Widget goFileExamens(ExamensEntiter exam) {
+    InjectionUsecaseUe.init();
+    InjectionUsecaseFile.init();
+    final usecaseUe = InjectionUsecaseUe.usecaseUe;
+    final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+    return FilePage(
+      usecaseUe: usecaseUe,
+      usecaseDataFile: usecaseFile,
+      fetchFiles: () => usecaseFile.getAllFileForExamens(exam),
+    );
+  }
+
+  // Widget goFileTp(GroupesEntiter ge) {
+  //   InjectionUsecaseUe.init();
+  //   InjectionUsecaseFile.init();
+  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
+  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+  //   return FilePage(
+  //     usecaseUe: usecaseUe,
+  //     ge: ge,
+  //     isGroupe: true,
+  //     usecaseDataFile: usecaseFile,
+  //   );
+  // }
+
+  // Widget goFileSN(GroupesEntiter ge) {
+  //   InjectionUsecaseUe.init();
+  //   InjectionUsecaseFile.init();
+  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
+  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+  //   return FilePage(
+  //     usecaseUe: usecaseUe,
+  //     ge: ge,
+  //     isGroupe: true,
+  //     usecaseDataFile: usecaseFile,
+  //   );
+  // }
+
+  // Widget goFileSR(GroupesEntiter ge) {
+  //   InjectionUsecaseUe.init();
+  //   InjectionUsecaseFile.init();
+  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
+  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+  //   return FilePage(
+  //     usecaseUe: usecaseUe,
+  //     ge: ge,
+  //     isGroupe: true,
+  //     usecaseDataFile: usecaseFile,
+  //   );
+  // }
+
+  // Widget goFileR(GroupesEntiter ge) {
+  //   InjectionUsecaseUe.init();
+  //   InjectionUsecaseFile.init();
+  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
+  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+  //   return FilePage(
+  //     usecaseUe: usecaseUe,
+  //     ge: ge,
+  //     isGroupe: true,
+  //     usecaseDataFile: usecaseFile,
+  //   );
+  // }
 }
 
 

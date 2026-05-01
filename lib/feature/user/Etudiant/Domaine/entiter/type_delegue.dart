@@ -1,0 +1,4 @@
+enum TypeDelegue {
+  TITULAIRE,
+  ADJOINT;
+}

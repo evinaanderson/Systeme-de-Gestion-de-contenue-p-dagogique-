@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_langue.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/Presentation/widgets/section_title.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/Presentation/widgets/tile.dart';
@@ -43,7 +44,7 @@ class _ParametrePageState extends State<ParametrePage> {
                   children: [
                     // IMAGE BACKGROUND
                     Image.asset(
-                      'assets/images/IMG-20260425-WA0026.jpg',
+                      'assets/images/Poo.jpeg',
                       fit: BoxFit.cover,
                     ),
 
@@ -176,8 +177,8 @@ class _ParametrePageState extends State<ParametrePage> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    PageRouteBuilder(
-                      pageBuilder: (_, __, ___) => AppearancePage(),
+                    MaterialPageRoute(
+                      builder: (_) => AppearancePage(),
                     ),
                   );
                 },
@@ -187,7 +188,14 @@ class _ParametrePageState extends State<ParametrePage> {
               Tile.buildListTile(
                 icon: Icons.language_rounded,
                 title: 'langue',
-                onTap: () {},
+                onTap:  () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ConfigLangue(),
+                    ),
+                  );
+                },
                 subtitle: 'Changer de langue',
                 context: context
               ),

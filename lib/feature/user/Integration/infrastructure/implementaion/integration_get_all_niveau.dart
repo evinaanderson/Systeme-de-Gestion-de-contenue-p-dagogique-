@@ -7,6 +7,6 @@ class IntegrationGetAllNiveau implements NiveauRepositories{
 
   @override
   Future<List<NiveauModelIntegraation>> getAllNiveau(int id) async {
-    return [NiveauModelIntegraation(nom: "Universiter Ebolowa", id: 1, description: "situer dans la region du sud"), NiveauModelIntegraation(nom: "Universiter Yaounde", id: 2, description: "situer au nord"), NiveauModelIntegraation(nom: "Universiter Maroua", id: 6, description: "situer au centre du pays")];
+    return [NiveauModelIntegraation(nom: "Licence 1", id: 1,), NiveauModelIntegraation(nom: "Licence 2", id: 2), NiveauModelIntegraation(nom: "Licence 3", id: 3),  NiveauModelIntegraation(nom: "Master 1", id: 4),  NiveauModelIntegraation(nom: "Master 2", id: 5)];
   }
 }

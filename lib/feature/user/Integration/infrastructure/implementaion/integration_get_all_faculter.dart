@@ -5,6 +5,6 @@ import 'package:sgcp/feature/user/Integration/infrastructure/model/faculter_mode
 class IntegrationGetAllFaculter implements FaculterRepositories{
   @override
   Future<List<FaculterModelIntegretion>> getAllFaculter(int id) async {
-    return [ FaculterModelIntegretion(nom:"Universiter Ebolowa", id: 1, description: "situer dans la region du sud"), FaculterModelIntegretion(nom: "Universiter Yaounde", id: 2, description: "situer au nord"), FaculterModelIntegretion(nom: "Universiter Maroua", id: 6, description: "situer au centre du pays")];
+    return [ FaculterModelIntegretion(nom:"Faculter des sciences", id: 1, description: "situer dans la region du sud"), FaculterModelIntegretion(nom: "Faculter des sciences juridique et politique", id: 2, description: "situer au nord"), FaculterModelIntegretion(nom: "Isabee", id: 6, description: "situer au centre du pays")];
   }
 }

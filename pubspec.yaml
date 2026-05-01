@@ -54,6 +54,7 @@ dependencies:
   flutter_native_splash: ^2.4.7
   flutter_launcher_icons: ^0.14.4
   lottie: ^3.1.0
+  provider: ^6.1.5
 
 
   # The following adds the Cupertino Icons font to your application.
@@ -77,12 +78,27 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+flutter_launcher_icons:
+  android: "launcher_icon"
+  image_path: "assets/images/icons/icon.jpg"
+  ios: true
+  background_color: "#000000"
+  min_sdk_android: 21
+  
+flutter_native_splash:
+  color: "#000000"
+  image: "assets/images/logos/logo.jpg"
+  android_12:
+    image: "assets/images/logos/logo.jpg"
+
+    
 flutter:
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -91,6 +107,10 @@ flutter:
   assets:
      - assets/images/
      - assets/DocumentsBD/
+     - assets/images/logos/
+     - assets/images/icons/
+     - assets/images/default/
+     - assets/images/lotties/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 
