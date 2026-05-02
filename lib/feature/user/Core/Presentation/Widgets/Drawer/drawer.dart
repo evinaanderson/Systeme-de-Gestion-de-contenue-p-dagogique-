@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sgcp/feature/user/Configuration/parametre_page.dart';
+import 'package:sgcp/feature/user/Search/presentation/pages/searche_page.dart';
 import 'package:sgcp/feature/user/user/Application/usecase_user.dart';
 import 'package:sgcp/feature/user/Etudiant/Domaine/entiter/etudiant.dart';
 import 'package:sgcp/feature/user/user/Domain/entite/user_profile.dart';
@@ -111,7 +112,7 @@ class MyDrawer {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.titleMedium?.copyWith(
-                                    color: Colors.white,
+                                    // color: Colors.white,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -121,7 +122,7 @@ class MyDrawer {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.bodySmall?.copyWith(
-                                    color: Colors.white70,
+                                    // color: Colors.white70,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -130,7 +131,7 @@ class MyDrawer {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.bodySmall?.copyWith(
-                                    color: Colors.white70,
+                                    // color: Colors.white70,
                                   ),
                                 ),
                               ],
@@ -141,10 +142,10 @@ class MyDrawer {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'assets/images/Poo.jpeg',
+                                  'Comptes Universitaire',
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                                    // color: Colors.white,
                                   ),
                                 ),
                                 IconButton(
@@ -152,7 +153,7 @@ class MyDrawer {
                                     showAddAccount
                                         ? Icons.keyboard_arrow_up
                                         : Icons.keyboard_arrow_down,
-                                    color: Colors.white,
+                                    // color: Colors.white,
                                   ),
                                   onPressed: () {
                                     setState(() {
@@ -178,7 +179,7 @@ class MyDrawer {
                             style: theme.textTheme.titleMedium
                               ?.copyWith(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                // color: Colors.white,
                               ),
                             ),
                           subtitle: Text(
@@ -188,7 +189,7 @@ class MyDrawer {
                             style: theme.textTheme.titleMedium
                               ?.copyWith(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                // color: Colors.white,
                               ),
                             ),
                             onChanged: (bool? value) {
@@ -292,11 +293,19 @@ class MyDrawer {
                               ),
                             );
                           }
+                          if (item['text'] == 'Rechercher') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => SearchPage(),
+                              ),
+                            );
+                          }
                           if (item['text'] == 'Messagerie') {
                             Navigator.push(
                               context,
                               PageRouteBuilder(
-                                pageBuilder: (_, __, ___) => ParametrePage(),
+                                pageBuilder: (_, __, ___) => SearchPage(),
                               ),
                             );
                           }

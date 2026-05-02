@@ -9,16 +9,25 @@ class ConfigLangue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = AppearanceController();
+    // final controller = AppearanceController();
 
     return Scaffold(
       drawer: MyDrawer.hamburger(context),
       appBar: AppBar(
-        title: Text("Langue"),
-        leading: SvgPicture.asset(
-          'assets/images/logos/logo1.svg',
-          // width: 40,
-          // height: 40,
+        centerTitle: false,
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // BackButton(),
+            Container(
+              width: 120, 
+              height:100,
+              child: SvgPicture.asset(
+                'assets/images/logos/logo1.svg',
+                fit: BoxFit.contain,
+              ),
+            ),
+          ],
         ),
       ),
       body: ListView(
@@ -42,45 +51,6 @@ class ConfigLangue extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
       ),
-    );
-  }
-
-  Widget _themeTile(String title, String value, Color color) {
-    final controller = AppearanceController();
-
-    return ValueListenableBuilder(
-      valueListenable: controller.theme,
-      builder: (_, current, __) {
-        final selected = current == value;
-
-        return ListTile(
-          title: Text(title),
-          trailing: Icon(
-            selected ? Icons.radio_button_checked : Icons.radio_button_off,
-            color: color,
-          ),
-          onTap: () => controller.setTheme(value),
-        );
-      },
-    );
-  }
-
-  Widget _fontTile(String font) {
-    final controller = AppearanceController();
-
-    return ValueListenableBuilder(
-      valueListenable: controller.font,
-      builder: (_, current, __) {
-        final selected = current == font;
-
-        return ListTile(
-          title: Text(font, style: TextStyle(fontFamily: font)),
-          trailing: Icon(
-            selected ? Icons.radio_button_checked : Icons.radio_button_off,
-          ),
-          onTap: () => controller.setFont(font),
-        );
-      },
     );
   }
 

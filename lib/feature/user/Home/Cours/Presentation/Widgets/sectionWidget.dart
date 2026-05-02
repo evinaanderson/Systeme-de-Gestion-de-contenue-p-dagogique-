@@ -67,22 +67,33 @@ class _SectionWidgetState extends State<SectionWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          cours.getCodeUe(),
+                          "${cours.getDate().year}-${cours.getDate().month}-${cours.getDate().day}",
+                          maxLines: 1,
                           style: const TextStyle(
-                            fontWeight: FontWeight.bold,
                             color: Colors.blue,
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Text(
-                          cours.getNomUe(),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 15,
-                          ),
-                        ),
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 20,
+                              backgroundImage: AssetImage(
+                                cours.getImageEnseignant(),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              cours.getNomEnseignant() + " " + cours.getPrenomEnseignant(),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ],
+                        )
                       ],
                     ),
                   ),
@@ -90,7 +101,7 @@ class _SectionWidgetState extends State<SectionWidget> {
                   /// Status
                   _buildStatus(cours.getStatus()),
 
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 6),
 
                   /// Effectif
                   Row(

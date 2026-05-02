@@ -69,7 +69,7 @@ class _ParametrePageState extends State<ParametrePage> {
                                 CircleAvatar(
                                   radius: 50,
                                   backgroundImage: const AssetImage(
-                                    'assets/images/IMG-20260425-WA0026.jpg',
+                                    'assets/images/Poo.jpeg',
                                   ),
                                 ),
 

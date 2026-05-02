@@ -9,7 +9,6 @@ class UserProfile {
   final String device_id;
   final String password;
   final List<TypeRoleUser> roles;
-
   UserProfile({
     required this.nomUser,
     required this.password,

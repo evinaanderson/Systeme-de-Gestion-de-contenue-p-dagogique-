@@ -48,13 +48,23 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Se connecter'),
-        leading: SvgPicture.asset(
+        centerTitle: false,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisSize: MainAxisSize.min,
+    
+          children: [
+            // BackButton(),
+            Container(
+              width: 120, 
+              height:100,
+              child: SvgPicture.asset(
                 'assets/images/logos/logo1.svg',
-                // width: 40,
-                // height: 40,
                 fit: BoxFit.contain,
               ),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.palette),
@@ -71,7 +81,14 @@ class _LoginPageState extends State<LoginPage> {
         padding: const EdgeInsets.all(16.0),
         child: ListView(
           children: [
-            const SizedBox(height: 40),
+            Text(
+              "Se conneter",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 25,
+              ),
+            ),
+            SizedBox(height: 20),
             TextField(
               controller: emailController,
               decoration: InputDecoration(

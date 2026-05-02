@@ -60,8 +60,8 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                 Container(
                     child: SvgPicture.asset(
                     'assets/images/logos/logo2.svg',
-                    width: 200,
-                    height: 200,
+                    width: 150,
+                    height: 150,
                     ),
                 ),
                 const SizedBox(height: 30),
@@ -108,7 +108,9 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                             CheckboxListTile(
                               title: const Text(
                                 "Accepter conditions d'utilisation",
+                                maxLines: 1,
                               ),
+                              
                               value: acceptUserTerms,
                               onChanged: (value) {
                                 setState(() {
@@ -117,7 +119,10 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                               },
                             ),
                             ExpansionTile(
-                              title: Text("condition d'utilisation"),
+                              title: Text(
+                                widget.rgpd[0],
+                                
+                              ),
                               onExpansionChanged: (bool expanded) {
                                 setState(() {
                                   _isExpanded = expanded;
@@ -139,6 +144,7 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                             CheckboxListTile(
                               title: const Text(
                                 "Accepter Politique de Confidentialiter",
+                                maxLines: 1,
                               ),
                               value: acceptPolitqueConf,
                               onChanged: (value) {
@@ -148,7 +154,9 @@ class _UserValidationContratPageState extends State<UserValidationContratPage> {
                               },
                             ),
                             ExpansionTile(
-                              title: Text("Politique de Confidentialiter"),
+                              title: Text(
+                                widget.rgpd[1],
+                              ),
                               onExpansionChanged: (bool expanded) {
                                 setState(() {
                                   _isExpanded = expanded;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sgcp/feature/user/Search/presentation/pages/searche_page.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final int selectedIndex;
@@ -64,6 +65,12 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           width: MediaQuery.of(context).size.width * 0.15,
           child: IconButton(
             onPressed: () {
+              Navigator.push(
+                  context,
+                  PageRouteBuilder(
+                    pageBuilder: (_, __, ___) => SearchPage(),
+                  ),
+                );
             },
             icon: const Icon(Icons.search),
           ),

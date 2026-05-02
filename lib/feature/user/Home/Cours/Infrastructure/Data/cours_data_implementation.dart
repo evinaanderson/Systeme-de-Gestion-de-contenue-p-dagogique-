@@ -38,7 +38,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 2,
     folderPath: "/cours/poo",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 1,
     etats: 1,
     ue: UeEntite(
@@ -65,7 +65,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 3,
     folderPath: "/cours/reseau",
-    date: DateTime.now(),
+    date:DateTime(2024,8,13),
     status: 0,
     etats: 1,
     ue: UeEntite(
@@ -92,7 +92,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 4,
     folderPath: "/cours/bd",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 1,
     etats: 1,
     ue: UeEntite(
@@ -119,7 +119,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 5,
     folderPath: "/cours/web",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 0,
     etats: 1,
     ue: UeEntite(
@@ -146,7 +146,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 6,
     folderPath: "/cours/mobile",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 1,
     etats: 1,
     ue: UeEntite(
@@ -173,7 +173,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 7,
     folderPath: "/cours/ia",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 0,
     etats: 1,
     ue: UeEntite(
@@ -200,7 +200,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 8,
     folderPath: "/cours/securite",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 1,
     etats: 1,
     ue: UeEntite(
@@ -227,7 +227,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 9,
     folderPath: "/cours/systeme",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 0,
     etats: 1,
     ue: UeEntite(
@@ -254,7 +254,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
   Cours(
     id: 10,
     folderPath: "/cours/cloud",
-    date: DateTime.now(),
+    date: DateTime(2024,8,13),
     status: 1,
     etats: 1,
     ue: UeEntite(

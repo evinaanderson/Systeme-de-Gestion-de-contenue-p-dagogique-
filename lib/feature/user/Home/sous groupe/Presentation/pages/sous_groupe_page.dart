@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 // import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Appbar/AppBar.dart';
 // import 'package:sgcp/feature/user/Etudiant/Core/Presentation/Widgets/Boutons/my_floationg_buttons_ue.dart';
 import 'package:sgcp/feature/user/Core/Presentation/Widgets/Drawer/drawer.dart';
-import 'package:sgcp/feature/user/Home/files/injection_dependence_file.dart';
+// import 'package:sgcp/feature/user/Home/files/injection_dependence_file.dart';
 import 'package:sgcp/feature/user/Home/groupe/Application/usecase/usecase_groupe.dart';
 import 'package:sgcp/feature/user/Home/groupe/Domain/Entite/groupes_entiter.dart';
 import 'package:sgcp/feature/user/Home/groupe/Presentation/Widgets/groupe_widget.dart';
@@ -33,22 +33,6 @@ class _SousGroupePageState extends State<SousGroupePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: MyDrawer.hamburger(context),
-      // FutureBuilder(
-      //   future: Future.wait([
-      //     widget.usecaseUser.getInfosProfile(),
-      //     widget.usecaseUser.getInfosCompte(),
-      //     widget.usecaseUser.getAllCompte(),
-      //   ]),
-      //   builder: (context, snapshot) {
-      //     if (!snapshot.hasData) {
-      //       return const Drawer(
-      //         child: Center(child: CircularProgressIndicator()),
-      //       );
-      //     }
-      //     final data = snapshot.data as List;
-      //     return MyDrawer.hamburger(context, data[0], data[1], data[2]);
-      //   },
-      // ),
 
       // IMPORTANT : SUPPRESSION PADDING GLOBAL
       body: CustomScrollView(
@@ -65,7 +49,7 @@ class _SousGroupePageState extends State<SousGroupePage> {
               "${widget.groupesEntiter.getTitre()} ",
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                // color: Colors.white,
               ),
             ),
 
@@ -104,14 +88,14 @@ class _SousGroupePageState extends State<SousGroupePage> {
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                // color: Colors.white,
                               ),
                             ),
                             Text(
                               widget.groupesEntiter.getDescription(),
                               style: const TextStyle(
                                 fontSize: 16,
-                                color: Colors.white,
+                                // color: Colors.white,
                               ),
                             ),
                           ],
@@ -122,14 +106,14 @@ class _SousGroupePageState extends State<SousGroupePage> {
                     const SizedBox(height: 10),
 
                     // DESCRIPTION CENTRÉE
-                    // Text(
-                    //   widget.ue.getDescription(),
-                    //   textAlign: TextAlign.center,
-                    //   style: const TextStyle(
-                    //     color: Colors.white70,
-                    //     fontSize: 13,
-                    //   ),
-                    // ),
+                    Text(
+                      widget.groupesEntiter.getDescription(),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        // color: Colors.white70,
+                        fontSize: 13,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -137,38 +121,66 @@ class _SousGroupePageState extends State<SousGroupePage> {
 
             // ================= TABS =================
               bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(60),
+                preferredSize: const Size.fromHeight(70),
                 child: Container(
-                  color: Colors.white,
-                  height: 60,
-                  child: AppBar(
-                    leading: Row(
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          child: TextFormField(
-                            decoration: const InputDecoration(
-                              labelText: 'rechercher',
-                              hintText: 'veuillez saisir votre recherche',
-                              border: OutlineInputBorder(),
-                            ),
-                            controller: searchController,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return "Veuillez remplir le champ";
-                              }
-                              return null;
-                            },
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  child: Row(
+                    children: [
+
+                      /// 🔍 SEARCH FIELD PRO
+                      Expanded(
+                        child: Container(
+                          height: 42,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade200,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            children: [
+
+                              const Icon(Icons.search, size: 18),
+
+                              const SizedBox(width: 8),
+
+                              Expanded(
+                                child: TextFormField(
+                                  controller: searchController,
+                                  decoration: const InputDecoration(
+                                    hintText: "Rechercher...",
+                                    border: InputBorder.none,
+                                    isDense: true,
+                                  ),
+                                ),
+                              ),
+
+                              if (searchController.text.isNotEmpty)
+                                GestureDetector(
+                                  onTap: () {
+                                    searchController.clear();
+                                    setState(() {});
+                                  },
+                                  child: const Icon(Icons.close, size: 18),
+                                ),
+                            ],
                           ),
                         ),
-                        IconButton(
-                          onPressed: () {}, 
-                          icon: Icon(
-                            Icons.search
-                          )
+                      ),
+
+                      const SizedBox(width: 10),
+
+                      /// 🔘 ICON ACTION
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black,
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                      ],
-                    )
+                        child: IconButton(
+                          icon: const Icon(Icons.search, color: Colors.white),
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

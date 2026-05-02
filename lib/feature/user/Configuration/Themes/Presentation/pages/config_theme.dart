@@ -9,19 +9,28 @@ class AppearancePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = AppearanceController();
+    // final controller = AppearanceController();
 
     return Scaffold(
       drawer: MyDrawer.hamburger(context),
       appBar: AppBar(
-        title: Text("Apparences"),
-        leading: SvgPicture.asset(
-          
-          'assets/images/logos/logo1.svg',
-          // width: 40,
-          // height: 40,
-          ),
+        centerTitle: false,
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // BackButton(),
+            Container(
+              width: 120, 
+              height:100,
+              child: SvgPicture.asset(
+                'assets/images/logos/logo1.svg',
+                fit: BoxFit.contain,
+              ),
+            ),
+            SizedBox()
+          ],
         ),
+      ),
       body: ListView(
         children: [
           _section("Thème", context),
@@ -103,21 +112,4 @@ class AppearancePage extends StatelessWidget {
     );
   }
 
-  Widget _langTile(String title, String value) {
-    final controller = AppearanceController();
-    return ValueListenableBuilder(
-      valueListenable: controller.language,
-      builder: (_, current, __) {
-        final selected = current == value;
-
-        return ListTile(
-          title: Text(title),
-          trailing: Icon(
-            selected ? Icons.radio_button_checked : Icons.radio_button_off,
-          ),
-          onTap: () => controller.setLanguage(value),
-        );
-      },
-    );
-  }
 }

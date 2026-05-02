@@ -19,8 +19,8 @@ class EnseignantEntite extends UserProfile {
     required super.idUser,
     required super.photo,
     required super.email,
-    required super.device_id, 
-    
+    required super.device_id,
+
     this.responsabilites = const [],
   });
   factory EnseignantEntite.fromJson(Map<String, dynamic> json) {
@@ -50,4 +50,5 @@ class EnseignantEntite extends UserProfile {
   String getMatricule() => matricule;
   String getNumero() => numero;
   String getSpecialiter() => specialiter;
+  String getImage() => getPhoto();
 }

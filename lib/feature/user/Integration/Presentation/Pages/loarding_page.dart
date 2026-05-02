@@ -1,10 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-// import 'package:flutter_svg/flutter_svg.dart';
-
-// import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
 
 class LoadingPage extends StatefulWidget {
+  final Widget Function(Map<String, dynamic> configurations) onAction;
+
   final bool isFirstLaunch;
   final Duration duration;
 
@@ -12,92 +13,97 @@ class LoadingPage extends StatefulWidget {
     super.key,
     this.duration = const Duration(seconds: 5),
     this.isFirstLaunch = false,
+    required this.onAction,
   });
 
   @override
   State<LoadingPage> createState() => _LoadingPageState();
 }
 
-class _LoadingPageState extends State<LoadingPage> with SingleTickerProviderStateMixin {
+class _LoadingPageState extends State<LoadingPage> {
 
-  late AnimationController _controller;
+  double _progress = 0.0;
+  Timer? _timer;
 
-  
-
-  final List<String> _quotes = [
-    "Ne jugez pas chaque jour š€ la recolte que vous faites mais aux graines que vous plantez.",
-    "Le succes commence par une dšŠcision.",
-    "Tout ce que l'esprit de l'homme peut concevoir et croire, il peut l'accomplir.",
-    "Chaque ligne de code est un pas vers l'excellence.",
-    "La seule facon de faire du bon travail est d'aimer ce que vous faites.",
-    "La discipline bat la motivation.",
-    "Le succššs n'est pas la cles du bonheur. Le bonheur est la cles du succes.",
-    "Reserver grand. Commencer petit. Agir maintenant.",
-  ];
-  
-  final List<String> _images = [
-    "assets/images/albert-einstein-great.jpg",
-    "assets/images/tp.jpeg",
-    "assets/images/albert.jpeg",
-    "assets/images/alb.jpeg",
-    "assets/images/Poo.jpeg",
-  ];
-
-  int _currentQuoteIndex = 0;
-  Timer? _quoteTimer;
+  Map<String, dynamic> _configurations = {};
 
   @override
   void initState() {
     super.initState();
 
-    // _initializerApp();
+    _startFakeLoading(); // 🔹 Mode actuel
+    // _startFirebaseLoading(); // 🔹 Mode futur
+  }
 
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+  /// 🔹 MODE ACTUEL (simulation)
+  void _startFakeLoading() {
+    const interval = Duration(milliseconds: 100);
 
-    _controller.forward(); // dšŠmarre la barre
-
-    // 9è3 Quand l¡¯animation se termine ¡ú ouvrir page principale
-    // _controller.addStatusListener((status) {
-    //   if (status == AnimationStatus.completed) {
-    //     Navigator.pushReplacement(
-    //       context,
-    //       MaterialPageRoute(builder: (_) => AcueilUePage()),
-    //     );
-    //   }
-    // });
-
-    // 9è3 Citations toutes les 5 secondes
-    _quoteTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
-      if (!mounted) return;
+    _timer = Timer.periodic(interval, (timer) {
       setState(() {
-        _currentQuoteIndex =
-            (_currentQuoteIndex + 1) % _images.length;
+        _progress += interval.inMilliseconds / widget.duration.inMilliseconds;
       });
+
+      if (_progress >= 1.0) {
+        _progress = 1.0;
+        timer.cancel();
+        _goToNextPage();
+      }
     });
+  }
+
+  /// 🔹 MODE FUTUR (Firebase réel)
+  /*
+  Future<void> _startFirebaseLoading() async {
+    try {
+      // Exemple de logique :
+      // 1. Récupérer plusieurs documents Firebase
+      // 2. Mettre à jour le progress en fonction du nombre de fichiers
+
+      final totalFiles = 10;
+      int loadedFiles = 0;
+
+      for (int i = 0; i < totalFiles; i++) {
+        // 🔽 Exemple Firebase
+        // await FirebaseFirestore.instance.collection('docs').doc('id').get();
+
+        await Future.delayed(Duration(milliseconds: 500)); // simulation
+
+        loadedFiles++;
+
+        setState(() {
+          _progress = loadedFiles / totalFiles;
+        });
+      }
+
+      _goToNextPage();
+
+    } catch (e) {
+      print("Erreur chargement: $e");
+    }
+  }
+  */
+
+  void _goToNextPage() {
+    if (!mounted) return;
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => widget.onAction(_configurations),
+      ),
+    );
   }
 
   @override
   void dispose() {
-    _controller.dispose();
-    _quoteTimer?.cancel();
+    _timer?.cancel();
     super.dispose();
   }
-
-  // Future<void> _initializerApp() async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   if(widget.isFirstLaunch){
-  //     await DocumentInitializer.copyDocumentsToInternalStorage();
-  //     await prefs.setBool('firstLaunch', false);
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -105,56 +111,57 @@ class _LoadingPageState extends State<LoadingPage> with SingleTickerProviderStat
             mainAxisSize: MainAxisSize.min,
             children: [
 
+              /// 🔹 Logo
+              SvgPicture.asset(
+                'assets/images/logos/logo2.svg',
+                width: 180,
+                height: 180,
+              ),
 
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 500),
-                child: Column(
-                children: [
-                  Image.asset(
-                    _images[_currentQuoteIndex],
-                    // key: ValueKey(_currentQuoteIndex),
-                    height: 305,
-                    width: 305,
-                    ),
+              const SizedBox(height: 16),
 
-                  Text(
-                    "BrainForge Synergy",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 37,
-                      fontFamily: 'Poppins',
-                    ),
-                  ),
-                  const SizedBox(height: 24),
+              /// 🔹 Animation Lottie
+              Lottie.asset(
+                "assets/images/lotties/Ai-powered marketing tools abstract.json",
+                height: 150,
+              ),
 
-                  Text(
-                    _quotes[_currentQuoteIndex],
-                    key: ValueKey(_currentQuoteIndex),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontStyle: FontStyle.italic,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ] 
-                )
+              const SizedBox(height: 16),
+
+              /// 🔹 Texte
+              Text(
+                "Chargement des données en cours...",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontFamily: 'Poppins',
+                ),
               ),
 
               const SizedBox(height: 24),
 
-              AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  return LinearProgressIndicator(
-                    value: _controller.value,
-                    minHeight: 6,
-                  );
-                },
+              /// 🔹 Barre de progression (réelle)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: LinearProgressIndicator(
+                  value: _progress,
+                  minHeight: 8,
+                ),
               ),
+
+              const SizedBox(height: 12),
+
+              /// 🔹 Pourcentage (UX ++)
+              Text(
+                "${(_progress * 100).toInt()} %",
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+
               const SizedBox(height: 24),
 
-              const CircularProgressIndicator(),
+              /// 🔹 Loader secondaire
+              if (_progress < 1.0)
+                const CircularProgressIndicator(),
             ],
           ),
         ),

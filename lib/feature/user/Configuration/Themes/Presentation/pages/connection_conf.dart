@@ -1,27 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
-import 'package:sgcp/feature/user/Core/Presentation/Widgets/Drawer/drawer.dart';
-// import 'appearance_controller.dart';
 
 class ConnectionConf extends StatelessWidget {
   const ConnectionConf({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = AppearanceController();
+    // final controller = AppearanceController();
 
     return Scaffold(
       appBar: AppBar(
-        // title: Text("Apparences"),
-        leading: SvgPicture.asset(
+        centerTitle: false,
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // BackButton(),
+            Container(
+              width: 120, 
+              height:100,
+              child: SvgPicture.asset(
                 'assets/images/logos/logo1.svg',
-                width: 100,
-                height: 100,
-                // fit: BoxFit.contain,
+                fit: BoxFit.contain,
               ),
             ),
-        body: ListView(
+            SizedBox()
+          ],
+        ),
+      ),
+      body: ListView(
         children: [
           _section("Thème", context),
 

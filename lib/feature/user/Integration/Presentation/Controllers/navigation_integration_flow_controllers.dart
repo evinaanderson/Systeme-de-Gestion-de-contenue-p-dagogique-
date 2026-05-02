@@ -9,6 +9,7 @@ import 'package:sgcp/feature/user/Home/files/Presentation/Pages/accueil_file_pag
 import 'package:sgcp/feature/user/Home/groupe/Domain/Entite/groupes_entiter.dart';
 import 'package:sgcp/feature/user/Home/ue/Presentation/Pages/acueil_ue_page.dart';
 import 'package:sgcp/feature/user/Home/ue/injection_dependence_ue.dart';
+import 'package:sgcp/feature/user/Integration/Presentation/Pages/loarding_page.dart';
 import 'package:sgcp/feature/user/user/injection_user_usercase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path_provider/path_provider.dart';
@@ -20,7 +21,6 @@ import 'package:sgcp/feature/user/Integration/Domaine/Repositories/integration_r
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_faculter_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_filliere_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_niveau_page.dart';
-import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_theme_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_universities_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_validation_contrat_page.dart';
 import 'package:sgcp/feature/user/Integration/infrastructure/model/faculter_model_integretion.dart';
@@ -40,14 +40,12 @@ class NavigationIntegrationFlowControllers {
     required this.universityRepositories,
   });
 
-  // Widget goThemeIntegration() {
-  //   return UserChooseThemePage(
-  //     polices: ["Poppins", "Roboto", "Arial"],
-  //     universityRepositories: universityRepositories,
-  //     onAction: (universites, config) =>
-  //         goUniversityIntegration(universites, config),
-  //   );
-  // }
+  Widget goLoadingPage(Map<String, dynamic> configurations) {
+    saveConfiguration(configurations);
+    return LoadingPage(
+      onAction: (config) => finish(selectedIndex: 0),
+    );
+  }
 
   /// =======================     aller a Université   ============================
   Widget goUniversityIntegration(
@@ -124,7 +122,8 @@ class NavigationIntegrationFlowControllers {
         "Conditions d'utilisation ...",
         "Politique de confidentialité ...",
       ],
-      onAction: (config) => finish(selectedIndex: 0),
+      // onAction: (config) => finish(selectedIndex: 0),
+      onAction: (config) => goLoadingPage(config),
     );
   }
   //============================================================================
@@ -203,7 +202,7 @@ class NavigationIntegrationFlowControllers {
       usercaseExamens: usercaseExamens,
       usecaseUser: usecaseUser,
       usecaseCours: usecaseCours,
-      selectedIndex: selectedIndex!,
+      selectedIndex: selectedIndex,
     );
   }
   //============================================================================
@@ -220,6 +219,7 @@ class NavigationIntegrationFlowControllers {
 
     //------- écrire le fichier local
     final directory = await getApplicationDocumentsDirectory();
+
     final file = File('${directory.path}/userIntegration.json');
 
     await file.writeAsString(jsonString);

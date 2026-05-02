@@ -8,7 +8,7 @@ class UserGetInfosProfileImpl implements UserProfileRepositories {
   @override
   Future<UserProfile> getInfosUserProfile() async {
       return UserProfile(
-        photo: 'https://randomuser.me/api/portraits/men/32.jpg',
+        photo: 'assets/images/Poo.jpeg',
         nomUser: 'Evina Tegamneng',
         prenomUser: 'Anderson',
         email: 'anderson.evina@example.com', 

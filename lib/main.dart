@@ -1,18 +1,29 @@
 import 'package:flutter/material.dart';
-// import 'package:lottie/lottie.dart';
-// import 'package:sgcp/feature/user/Configuration/Themes/Presentation/pages/config_theme.dart';
+import 'package:provider/provider.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/Domaine/colors/app_theme.dart';
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
-// import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/splash_sceen.dart';
-// import 'package:sgcp/feature/user/Configuration/parametre_page.dart';
-// import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
+import 'package:sgcp/feature/user/Search/Application/controller/search_controller.dart';
+import 'package:sgcp/feature/user/Search/infrastructure/services/search_service.dart';
+
+
+
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppearanceController().load();
-  runApp(const MyApp());
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SearchControllerApp(SearchServiceApp()),
+        ),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {

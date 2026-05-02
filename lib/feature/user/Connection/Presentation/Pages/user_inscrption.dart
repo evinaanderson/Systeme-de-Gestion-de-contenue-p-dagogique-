@@ -38,13 +38,22 @@ class _SignUpPageState extends State<SignUpPage> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('S\'inscrire'),
-        leading: SvgPicture.asset(
+        centerTitle: false,
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // BackButton(),
+            Container(
+              width: 120, 
+              height:100,
+              child: SvgPicture.asset(
                 'assets/images/logos/logo1.svg',
-                // width: 40,
-                // height: 40,
                 fit: BoxFit.contain,
               ),
+            ),
+            SizedBox()
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.palette),
@@ -63,7 +72,14 @@ class _SignUpPageState extends State<SignUpPage> {
         padding: const EdgeInsets.all(16.0),
         child: ListView(
           children: [
-            const SizedBox(height: 40),
+            Text(
+              "S'inscrire",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 25,
+              ),
+            ),
+            const SizedBox(height: 20),
             TextField(
               controller: nameController,
               decoration: InputDecoration(

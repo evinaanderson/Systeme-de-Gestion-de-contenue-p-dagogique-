@@ -5,7 +5,7 @@ enum TypeEvaluationEnum {
   TP,
   R;
 
-  String get libelle {
+  String getLibelle() {
     switch (this) {
       case TypeEvaluationEnum.CC:
         return "Controle Continue";
