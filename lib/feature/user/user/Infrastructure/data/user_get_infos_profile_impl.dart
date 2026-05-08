@@ -7,16 +7,17 @@ class UserGetInfosProfileImpl implements UserProfileRepositories {
   
   @override
   Future<UserProfile> getInfosUserProfile() async {
-      return UserProfile(
-        photo: 'assets/images/Poo.jpeg',
-        nomUser: 'Evina Tegamneng',
-        prenomUser: 'Anderson',
-        email: 'anderson.evina@example.com', 
-        password: '',
-        roles: [], 
-        idUser: 2, 
-        device_id: '',
-      );
-    }
+    return UserProfile(
+      photo: 'assets/images/Poo.jpeg',
+      uid: "",
+      nomUser: 'Evina Tegamneng',
+      prenomUser: 'Anderson',
+      email: 'anderson.evina@example.com', 
+      password: '',
+      roles: [], 
+      device_id: '',
+    );
+  }
+  
 
 }

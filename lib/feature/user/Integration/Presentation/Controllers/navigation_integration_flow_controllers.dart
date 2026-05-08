@@ -2,6 +2,10 @@ import 'dart:io';
 import 'dart:convert';
 
 import "package:flutter/material.dart";
+import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
+import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_connection.dart';
+import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
+import 'package:sgcp/feature/user/Enseignant/Home/Presentation/Pages/home_enseignant.dart';
 import 'package:sgcp/feature/user/Home/Cours/Domain/Entite/cours_entiter.dart';
 import 'package:sgcp/feature/user/Home/Cours/injection_cours.dart';
 import 'package:sgcp/feature/user/Home/Examens/Domainr/Entite/examens_Entiter.dart';
@@ -10,7 +14,8 @@ import 'package:sgcp/feature/user/Home/groupe/Domain/Entite/groupes_entiter.dart
 import 'package:sgcp/feature/user/Home/ue/Presentation/Pages/acueil_ue_page.dart';
 import 'package:sgcp/feature/user/Home/ue/injection_dependence_ue.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/loarding_page.dart';
-import 'package:sgcp/feature/user/user/injection_user_usercase.dart';
+import 'package:sgcp/feature/user/Integration/Presentation/Pages/splash_sceen.dart';
+import 'package:sgcp/feature/user/user/Controllers/injection_user_usercase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sgcp/feature/user/Home/Examens/injection_usecase_examens.dart';
@@ -40,11 +45,65 @@ class NavigationIntegrationFlowControllers {
     required this.universityRepositories,
   });
 
+  static const String FIRST_RUN_KEY = "isFirstLaunch";
+
+  /// 🔥 point d'entrée global
+  static Future<Widget> start() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final isFirstRun = prefs.getBool(FIRST_RUN_KEY) ?? true;
+
+    if (isFirstRun) {
+      return const SplashSceen();
+    } else {
+      return finish(); // ton home final
+    }
+  }
+  // onLoaded(){
+  //   final controller = AppearanceController();
+  //   Navigator.of(context).pushReplacement(
+  //     MaterialPageRoute(
+  //       builder: (context) => SignUpPage(controller: controller),
+  //     )
+  //   );
+  // }
+
+  /// 🔥 après splash → décider login ou home
+  static Future<Widget> afterSplash() async {
+    final controller = AppearanceController();
+    final prefs = await SharedPreferences.getInstance();
+
+    final isFirstRun = prefs.getBool(FIRST_RUN_KEY) ?? true;
+
+    if (isFirstRun) {
+      return signUp();
+    } else {
+      return finish();
+    }
+  }
+
+  // ============================ login
+  static Widget login() {
+      InjectionUsecaseUser.init();
+      final usecaseUser = InjectionUsecaseUser.usecaseUser;
+      return LoginPage( usecaseUser: usecaseUser);
+    }
+  /// 🔥 marquer installation terminée
+  static Future<void> setInstalled() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(FIRST_RUN_KEY, false);
+  }
+
+  static Widget signUp() {
+    InjectionUsecaseUser.init();
+    final usecaseUser = InjectionUsecaseUser.usecaseUser;
+    final controller = AppearanceController();
+    return SignUpPage(controller: controller, usecaseUser: usecaseUser);
+  }
+
   Widget goLoadingPage(Map<String, dynamic> configurations) {
     saveConfiguration(configurations);
-    return LoadingPage(
-      onAction: (config) => finish(selectedIndex: 0),
-    );
+    return LoadingPage(onAction: (config) => finish(selectedIndex: 0));
   }
 
   /// =======================     aller a Université   ============================
@@ -193,6 +252,11 @@ class NavigationIntegrationFlowControllers {
         onPressed: (context) {},
       ),
     ];
+    // return HomePageEnseignant(
+    //   usecaseCours: usecaseCours,
+    //   usecaseExamens: usercaseExamens,
+    //   usecaseUser: usecaseUser,
+    // );
 
     return AcueilUePage(
       items: floatingButtonsItems,
@@ -265,78 +329,4 @@ class NavigationIntegrationFlowControllers {
       fetchFiles: () => usecaseFile.getAllFileForExamens(exam),
     );
   }
-
-  // Widget goFileTp(GroupesEntiter ge) {
-  //   InjectionUsecaseUe.init();
-  //   InjectionUsecaseFile.init();
-  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
-  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
-  //   return FilePage(
-  //     usecaseUe: usecaseUe,
-  //     ge: ge,
-  //     isGroupe: true,
-  //     usecaseDataFile: usecaseFile,
-  //   );
-  // }
-
-  // Widget goFileSN(GroupesEntiter ge) {
-  //   InjectionUsecaseUe.init();
-  //   InjectionUsecaseFile.init();
-  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
-  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
-  //   return FilePage(
-  //     usecaseUe: usecaseUe,
-  //     ge: ge,
-  //     isGroupe: true,
-  //     usecaseDataFile: usecaseFile,
-  //   );
-  // }
-
-  // Widget goFileSR(GroupesEntiter ge) {
-  //   InjectionUsecaseUe.init();
-  //   InjectionUsecaseFile.init();
-  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
-  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
-  //   return FilePage(
-  //     usecaseUe: usecaseUe,
-  //     ge: ge,
-  //     isGroupe: true,
-  //     usecaseDataFile: usecaseFile,
-  //   );
-  // }
-
-  // Widget goFileR(GroupesEntiter ge) {
-  //   InjectionUsecaseUe.init();
-  //   InjectionUsecaseFile.init();
-  //   final usecaseUe = InjectionUsecaseUe.usecaseUe;
-  //   final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
-  //   return FilePage(
-  //     usecaseUe: usecaseUe,
-  //     ge: ge,
-  //     isGroupe: true,
-  //     usecaseDataFile: usecaseFile,
-  //   );
-  // }
 }
-
-
-                      // ElevatedButton(
-                      //   onPressed: () {
-                      //     Navigator.pop(context);
-                      //   },
-                      //   child: const Text("Précédent"),
-                      // ),
-
-                      // ElevatedButton(
-                      //   onPressed: selectedFaculte == null
-                      //       ? null
-                      //       : () {
-                      //           Navigator.push(
-                      //             context, 
-                      //             PageRouteBuilder(
-                      //               pageBuilder: (_, __, ___) => FiliereConfigPage(faculter:  selectedFaculte),
-                      //             )
-                      //           );
-                      //         },
-                      //   child: const Text("Suivant"),
-                      // ),

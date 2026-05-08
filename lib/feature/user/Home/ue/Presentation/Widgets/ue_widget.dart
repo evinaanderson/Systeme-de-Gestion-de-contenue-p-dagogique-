@@ -70,53 +70,60 @@ class _UeWidgetState extends State<UeWidget> {
                   ],
                 ),
               ),
-              // MENU
-              PopupMenuButton<String>(
-                onSelected: (value) async {
-                  if (value == 'edit') {
-                    widget.usecaseUe.goToUpdateUePage(widget.ue);
-                  } else if (value == 'expoter') {
-                    widget.usecaseUe.exporterUe(widget.ue, context);
-                  } else if (value == 'delete') {
-                    widget.usecaseUe.deleteUe(widget.ue, context, () {});
-                  }
-                },
-                itemBuilder: (context) => [
-                  const PopupMenuItem(
-                    value: 'expoter',
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.file_upload,
-                          color: Color.fromARGB(255, 211, 192, 16),
-                        ),
-                        SizedBox(width: 8),
-                        Text('Exporter'),
-                      ],
-                    ),
-                  ),
-                  const PopupMenuItem(
-                    value: 'edit',
-                    child: Row(
-                      children: [
-                        Icon(Icons.edit, color: Colors.blue),
-                        SizedBox(width: 8),
-                        Text('Modifier'),
-                      ],
-                    ),
-                  ),
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Row(
-                      children: [
-                        Icon(Icons.delete, color: Colors.red),
-                        SizedBox(width: 8),
-                        Text('Supprimer'),
-                      ],
-                    ),
-                  ),
-                ],
+              IconButton(
+                onPressed:() => widget.usecaseUe.exporterUe(widget.ue, context), 
+                icon: Icon(
+                  Icons.file_upload,
+                  color: Color.fromARGB(255, 211, 192, 16),
+                ),
               ),
+              // MENU
+              // PopupMenuButton<String>(
+              //   onSelected: (value) async {
+              //     if (value == 'edit') {
+              //       widget.usecaseUe.goToUpdateUePage(widget.ue);
+              //     } else if (value == 'expoter') {
+              //       widget.usecaseUe.exporterUe(widget.ue, context);
+              //     } else if (value == 'delete') {
+              //       widget.usecaseUe.deleteUe(widget.ue, context, () {});
+              //     }
+              //   },
+              //   itemBuilder: (context) => [
+              //     const PopupMenuItem(
+              //       value: 'expoter',
+              //       child: Row(
+              //         children: [
+              //           Icon(
+              //             Icons.file_upload,
+              //             color: Color.fromARGB(255, 211, 192, 16),
+              //           ),
+              //           SizedBox(width: 8),
+              //           Text('Exporter'),
+              //         ],
+              //       ),
+              //     ),
+              //     const PopupMenuItem(
+              //       value: 'edit',
+              //       child: Row(
+              //         children: [
+              //           Icon(Icons.edit, color: Colors.blue),
+              //           SizedBox(width: 8),
+              //           Text('Modifier'),
+              //         ],
+              //       ),
+              //     ),
+              //     const PopupMenuItem(
+              //       value: 'delete',
+              //       child: Row(
+              //         children: [
+              //           Icon(Icons.delete, color: Colors.red),
+              //           SizedBox(width: 8),
+              //           Text('Supprimer'),
+              //         ],
+              //       ),
+              //     ),
+              //   ],
+              // ),
             ],
           ),
         ),
@@ -124,31 +131,3 @@ class _UeWidgetState extends State<UeWidget> {
     ));
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import 'package:synergie_tech_doc/Features/User/Core/Presentation/Widgets/dialog/dialog.dart';
-// import 'package:synergie_tech_doc/Features/User/Core/Presentation/Widgets/dialog/snackbar.dart';
-// import 'package:synergie_tech_doc/Features/User/Core/Services/media_store_exporter.dart';
-// import 'package:path_provider/path_provider.dart';
-// import 'package:synergie_tech_doc/Features/User/Home/ues/ue/Application/usecase/deleteUe.dart';
-// import 'dart:io';
-// import 'package:synergie_tech_doc/Features/User/Home/ues/session/domain/entities/ue_entiter.dart';
-
-                    // final tempDir = await getApplicationSupportDirectory();
-                    // final file = File(
-                    //   '${tempDir.path}/docs_tech/Cours_UML.pdf',
-                    // );
-                    // await FileExporter.exportFile(file);

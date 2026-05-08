@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Autoriser tout le trafic clair pour le projet (local/dev) -->
+    <base-config cleartextTrafficPermitted="true" />
+    
+    <!-- Autoriser explicitement ton serveur local -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">192.168.1.151</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain> <!-- pour émulateur -->
+    </domain-config>
+</network-security-config>

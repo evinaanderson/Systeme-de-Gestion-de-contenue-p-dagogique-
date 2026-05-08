@@ -60,7 +60,7 @@ class _FormUpdatePageState extends State<FormUpdatePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Modifier une uniter d\'enseignement"),
-        backgroundColor: Colors.green,
+        // backgroundColor: Colors.green,
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
@@ -75,7 +75,7 @@ class _FormUpdatePageState extends State<FormUpdatePage> {
                   height: 200,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(15),
-                    color: Colors.grey[300],
+                    // color: Colors.grey[300],
                     image: DecorationImage(
                       image: _selectedImage != null
                           ? FileImage(_selectedImage!)

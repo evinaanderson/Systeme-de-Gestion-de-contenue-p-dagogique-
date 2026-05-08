@@ -132,7 +132,7 @@ class _UserChooseFaculterPageState extends State<UserChooseFaculterPage> {
 
                       const SizedBox(height: 30),
 
-                    /// 🔘 Boutons
+                    /// Boutons
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [

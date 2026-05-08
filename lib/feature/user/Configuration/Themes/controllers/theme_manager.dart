@@ -40,15 +40,6 @@ class AppearanceController {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('lang', value);
   }
-
-// Toggle light/dark 
-  void toggleTheme() { 
-    if (theme.value == 'bleu') { 
-      setTheme('bleu'); 
-    } else {
-      setTheme('vert'); 
-    }
-  }
 }
 
 

@@ -23,9 +23,9 @@ class Etudiant extends UserProfile {
     required super.email,
     required super.prenomUser,
     required super.password,
-    required super.idUser,
     required super.photo,
-    required super.device_id,
+    required super.device_id, 
+    required super.uid,
   });
 
   factory Etudiant.fromJson(Map<String, dynamic> json) {
@@ -42,10 +42,10 @@ class Etudiant extends UserProfile {
       email: json['Email'],
       prenomUser: json['Prenom'],
       password: json['Password'],
-      idUser: json['IdUser'],
       photo: json['Photo'],
       device_id: json['DeviceId'],
-      delegation: json['Delegation'] != null ? Delegation.fromJson(json['Delegation']) : null,
+      delegation: json['Delegation'] != null ? Delegation.fromJson(json['Delegation']) : null, 
+      uid: json['uid'],
     );
   }
 

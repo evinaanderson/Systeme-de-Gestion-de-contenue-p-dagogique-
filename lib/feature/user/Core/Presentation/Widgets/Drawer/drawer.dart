@@ -4,7 +4,7 @@ import 'package:sgcp/feature/user/Search/presentation/pages/searche_page.dart';
 import 'package:sgcp/feature/user/user/Application/usecase_user.dart';
 import 'package:sgcp/feature/user/Etudiant/Domaine/entiter/etudiant.dart';
 import 'package:sgcp/feature/user/user/Domain/entite/user_profile.dart';
-import 'package:sgcp/feature/user/user/injection_user_usercase.dart';
+import 'package:sgcp/feature/user/user/Controllers/injection_user_usercase.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Controllers/navigation_integration_flow_controllers.dart';
 
 class MyDrawer {
@@ -64,9 +64,9 @@ class MyDrawer {
                                     borderRadius: BorderRadius.circular(12),
                                     image: DecorationImage(
                                       image: AssetImage(
-                                        infosProfil.photo.isNotEmpty
-                                            ? infosProfil.photo
-                                            : 'assets/images/Poo.jpeg',
+                                        infosProfil.photo!.isNotEmpty
+                                            ? infosProfil.photo!
+                                            : 'assets/images/default/Etudiant/DefaultUser/Poo.jpeg',
                                       ),
                                       fit: BoxFit.cover,
                                     ),

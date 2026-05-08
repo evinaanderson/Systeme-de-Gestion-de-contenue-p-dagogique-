@@ -16,12 +16,12 @@ class EnseignantEntite extends UserProfile {
     required super.prenomUser,
     required super.roles,
     required super.password,
-    required super.idUser,
     required super.photo,
     required super.email,
     required super.device_id,
 
-    this.responsabilites = const [],
+    this.responsabilites = const [], 
+    required super.uid,
   });
   factory EnseignantEntite.fromJson(Map<String, dynamic> json) {
     return EnseignantEntite(
@@ -35,9 +35,9 @@ class EnseignantEntite extends UserProfile {
       email: json['Email'],
       prenomUser: json['Prenom'],
       password: json['Password'],
-      idUser: json['IdUser'],
       photo: json['Photo'],
-      device_id: json['DeviceId'],
+      device_id: json['DeviceId'], 
+      uid: json['uid'],
     );
   }
 
