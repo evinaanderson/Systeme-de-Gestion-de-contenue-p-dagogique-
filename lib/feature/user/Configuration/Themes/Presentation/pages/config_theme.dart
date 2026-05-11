@@ -12,7 +12,7 @@ class AppearancePage extends StatelessWidget {
     // final controller = AppearanceController();
 
     return Scaffold(
-      drawer: MyDrawer.hamburger(context),
+      drawer: MyDrawer(),
       appBar: AppBar(
         centerTitle: false,
         title: Row(

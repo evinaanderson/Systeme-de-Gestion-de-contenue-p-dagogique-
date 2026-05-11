@@ -27,7 +27,7 @@ class _HomePageEnseignantState extends State<HomePageEnseignant> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: MyDrawer.hamburger(context),
+      drawer: MyDrawer(),
 
       body: CustomScrollView(
         slivers: [
@@ -62,7 +62,7 @@ class _HomePageEnseignantState extends State<HomePageEnseignant> {
 
                         CircleAvatar(
                           radius: 35,
-                          backgroundImage: AssetImage(user.getPhoto()),
+                          // backgroundImage: AssetImage(user.getPhoto()),
                         ),
 
                         const SizedBox(height: 10),

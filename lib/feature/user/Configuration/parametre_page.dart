@@ -44,7 +44,7 @@ class _ParametrePageState extends State<ParametrePage> {
                   children: [
                     // IMAGE BACKGROUND
                     Image.asset(
-                      'assets/images/Poo.jpeg',
+                      'assets/images/default/Etudiant/DefaultUser/Poo.jpeg',
                       fit: BoxFit.cover,
                     ),
 
@@ -69,7 +69,7 @@ class _ParametrePageState extends State<ParametrePage> {
                                 CircleAvatar(
                                   radius: 50,
                                   backgroundImage: const AssetImage(
-                                    'assets/images/Poo.jpeg',
+                                    'assets/images/default/Etudiant/DefaultUser/Poo.jpeg',
                                   ),
                                 ),
 

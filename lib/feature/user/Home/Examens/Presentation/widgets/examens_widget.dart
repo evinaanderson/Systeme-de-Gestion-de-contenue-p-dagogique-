@@ -64,9 +64,9 @@ class ExamensWidget extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 20,
-                        backgroundImage: AssetImage(
-                          examen.getPhotoEnseignant(),
-                        ),
+                        // backgroundImage: AssetImage(
+                        //   examen.getPhotoEnseignant(),
+                        // ),
                       ),
                       const SizedBox(width: 4),
                       Text(

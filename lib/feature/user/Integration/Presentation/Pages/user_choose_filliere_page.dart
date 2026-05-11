@@ -123,7 +123,7 @@ class _UserChooseFillierePageState extends State<UserChooseFillierePage> {
                           items: widget.fillieres.map((u) {
                             return DropdownMenuItem(
                               value: u,
-                              child: Text(u.description),
+                              child: Text(u.nom),
                             );
                           }).toList(),
                           onChanged: (value) {

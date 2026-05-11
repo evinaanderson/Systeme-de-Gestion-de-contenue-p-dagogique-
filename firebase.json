@@ -1,59 +1,26 @@
 {
-  "flutter": {
-    "platforms": {
-      "android": {
-        "default": {
-          "projectId": "sgcp-a4c3c",
-          "appId": "1:458539679627:android:953703dba0f2ec5099b98e",
-          "fileOutput": "android/app/google-services.json"
-        }
-      },
-      "dart": {
-        "lib/firebase_options.dart": {
-          "projectId": "sgcp-a4c3c",
-          "configurations": {
-            "android": "1:458539679627:android:953703dba0f2ec5099b98e",
-            "ios": "1:458539679627:ios:d2326506c1bf2a9999b98e",
-            "macos": "1:458539679627:ios:d2326506c1bf2a9999b98e",
-            "web": "1:458539679627:web:255d4acc32f6343e99b98e",
-            "windows": "1:458539679627:web:f577587e87130f2399b98e"
-          }
-        }
-      }
-    }
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
   },
   "emulators": {
-    "apphosting": {
-      "port": 5002,
-      "rootDirectory": "./"
-    },
     "auth": {
       "port": 9099,
       "host": "0.0.0.0"
-    },
-    "functions": {
-      "port": 5001
     },
     "firestore": {
       "port": 8080,
       "host": "0.0.0.0"
     },
-    "database": {
-      "port": 9000
-    },
-    "hosting": {
-      "port": 5000
-    },
     "storage": {
-      "port": 9199
-    },
-    "dataconnect": {
-      "port": 9399,
-      "dataDir": "dataconnect/.dataconnect/pgliteData"
+      "port": 9199,
+      "host": "0.0.0.0"
     },
     "ui": {
-      "enabled": true
-    },
-    "singleProjectMode": true
+      "enabled": true,
+      "host": "0.0.0.0"
+    }
   }
 }

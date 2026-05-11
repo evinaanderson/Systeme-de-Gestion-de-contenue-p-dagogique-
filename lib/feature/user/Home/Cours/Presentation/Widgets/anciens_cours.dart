@@ -52,11 +52,11 @@ class _AnciensCoursState extends State<AnciensCours> {
 
                   Row(
                     children: [
-                      CircleAvatar(
-                        radius: 18,
-                        backgroundImage:
-                            AssetImage(cours.getImageEnseignant()),
-                      ),
+                      // CircleAvatar(
+                      //   radius: 18,
+                      //   backgroundImage:
+                      //       // AssetImage(cours.getImageEnseignant()),
+                      // ),
                       const SizedBox(width: 6),
                       Text(
                         "${cours.getNomEnseignant()} ${cours.getPrenomEnseignant()}",

@@ -87,7 +87,7 @@ class _LoginPageState extends State<LoginPage> {
               SizedBox(height: 20),
               TextFormField(
                 controller: emailController,
-                validator: (value) => Validators.validateName(value ?? ""),
+                validator: (value) => Validators.validateEmail(value ?? ""),
                 decoration: InputDecoration(
                   labelText: 'Email',
                   prefixIcon: const Icon(Icons.person),

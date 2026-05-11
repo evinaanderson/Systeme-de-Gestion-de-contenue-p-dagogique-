@@ -50,7 +50,7 @@ class Cours {
   String getSpecialiteEnseignant() => enseignantEntite.getSpecialiter();
   String getMatriculeEnseignant() => enseignantEntite.getMatricule();
   String getNumero() => enseignantEntite.getNumero();
-  String getImageEnseignant() => enseignantEntite.getImage();
+  // String getImageEnseignant() => enseignantEntite.getImage();
 
   String getCodeUe() => ue.getCodeUe();
   String getNomUe() => ue.getNomUe();

@@ -1,28 +1,23 @@
-import 'dart:io';
 import 'dart:convert';
+import 'dart:io';
 
 import "package:flutter/material.dart";
 import 'package:sgcp/feature/user/Configuration/Themes/controllers/theme_manager.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_connection.dart';
 import 'package:sgcp/feature/user/Connection/Presentation/Pages/user_inscrption.dart';
-import 'package:sgcp/feature/user/Enseignant/Home/Presentation/Pages/home_enseignant.dart';
 import 'package:sgcp/feature/user/Home/Cours/Domain/Entite/cours_entiter.dart';
 import 'package:sgcp/feature/user/Home/Cours/injection_cours.dart';
 import 'package:sgcp/feature/user/Home/Examens/Domainr/Entite/examens_Entiter.dart';
+import 'package:sgcp/feature/user/Home/Examens/injection_usecase_examens.dart';
 import 'package:sgcp/feature/user/Home/files/Presentation/Pages/accueil_file_page.dart';
+import 'package:sgcp/feature/user/Home/files/injection_dependence_file.dart';
 import 'package:sgcp/feature/user/Home/groupe/Domain/Entite/groupes_entiter.dart';
+import 'package:sgcp/feature/user/Home/groupe/injection_dependence_groupe.dart';
 import 'package:sgcp/feature/user/Home/ue/Presentation/Pages/acueil_ue_page.dart';
 import 'package:sgcp/feature/user/Home/ue/injection_dependence_ue.dart';
+import 'package:sgcp/feature/user/Integration/Domaine/Repositories/integration_repositories.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/loarding_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/splash_sceen.dart';
-import 'package:sgcp/feature/user/user/Controllers/injection_user_usercase.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:sgcp/feature/user/Home/Examens/injection_usecase_examens.dart';
-import 'package:sgcp/feature/user/Core/Domaine/Entite/floating_boutons_Item_entiter.dart';
-import 'package:sgcp/feature/user/Home/files/injection_dependence_file.dart';
-import 'package:sgcp/feature/user/Home/groupe/injection_dependence_groupe.dart';
-import 'package:sgcp/feature/user/Integration/Domaine/Repositories/integration_repositories.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_faculter_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_filliere_page.dart';
 import 'package:sgcp/feature/user/Integration/Presentation/Pages/user_choose_niveau_page.dart';
@@ -32,67 +27,66 @@ import 'package:sgcp/feature/user/Integration/infrastructure/model/faculter_mode
 import 'package:sgcp/feature/user/Integration/infrastructure/model/filliere_model_integration.dart';
 import 'package:sgcp/feature/user/Integration/infrastructure/model/niveau_model_integraation.dart';
 import 'package:sgcp/feature/user/Integration/infrastructure/model/universite_model_integration.dart';
+import 'package:sgcp/feature/user/Core/Domaine/Entite/floating_boutons_Item_entiter.dart';
+import 'package:sgcp/feature/user/user/Controllers/injection_user_usercase.dart';
+import 'package:sgcp/feature/user/user/Domain/entite/academic_account.dart';
+import 'package:sgcp/feature/user/user/Domain/entite/academic_path.dart';
+import 'package:sgcp/feature/user/user/Domain/entite/app_state.dart';
+import 'package:sgcp/feature/user/user/Infrastructure/data/acadenic_accounts_service.dart';
+import 'package:sgcp/feature/user/user/Infrastructure/data/firestore_service.dart';
+import 'package:sgcp/feature/user/user/Infrastructure/data/local_app_state_service.dart';
+import 'package:sgcp/feature/user/user/Infrastructure/data/local_storage_service.dart';
 
 class NavigationIntegrationFlowControllers {
   final UniversityRepositories universityRepositories;
   final FaculterRepositories faculterRepositories;
   final FilliereRepositories filliereRepositories;
   final NiveauRepositories niveauRepositories;
+  final FirestoreService firestoreService; // ← NOUVEAU
+
   NavigationIntegrationFlowControllers({
     required this.faculterRepositories,
     required this.filliereRepositories,
     required this.niveauRepositories,
     required this.universityRepositories,
+    required this.firestoreService, // ← NOUVEAU
   });
 
-  static const String FIRST_RUN_KEY = "isFirstLaunch";
+  // ===========================================================================
+  //   BUILD ACADEMIC PATH
+  // ===========================================================================
 
-  /// 🔥 point d'entrée global
-  static Future<Widget> start() async {
-    final prefs = await SharedPreferences.getInstance();
+  AcademicPath buildAcademicPath(Map<String, Object?> config) {
+    final universite = config['universite'] as UniversiteModelIntegration;
+    final faculte   = config['faculte']    as FaculterModelIntegretion;
+    final filiere   = config['filliere']   as FilliereModelIntegration;
+    final niveau    = config['niveau']     as NiveauModelIntegraation;
 
-    final isFirstRun = prefs.getBool(FIRST_RUN_KEY) ?? true;
-
-    if (isFirstRun) {
-      return const SplashSceen();
-    } else {
-      return finish(); // ton home final
-    }
-  }
-  // onLoaded(){
-  //   final controller = AppearanceController();
-  //   Navigator.of(context).pushReplacement(
-  //     MaterialPageRoute(
-  //       builder: (context) => SignUpPage(controller: controller),
-  //     )
-  //   );
-  // }
-
-  /// 🔥 après splash → décider login ou home
-  static Future<Widget> afterSplash() async {
-    final controller = AppearanceController();
-    final prefs = await SharedPreferences.getInstance();
-
-    final isFirstRun = prefs.getBool(FIRST_RUN_KEY) ?? true;
-
-    if (isFirstRun) {
-      return signUp();
-    } else {
-      return finish();
-    }
+    return AcademicPath(
+      universiteId: universite.id.toString(),
+      universiteNom: universite.nom,
+      faculteId: faculte.id.toString(),
+      faculteNom: faculte.nom,
+      filiereId: filiere.id.toString(),
+      filiereNom: filiere.description,
+      niveauId: niveau.id.toString(),
+      niveauNom: niveau.nom,
+    );
   }
 
-  // ============================ login
+  // ===========================================================================
+  //   LOGIN
+  // ===========================================================================
+
   static Widget login() {
-      InjectionUsecaseUser.init();
-      final usecaseUser = InjectionUsecaseUser.usecaseUser;
-      return LoginPage( usecaseUser: usecaseUser);
-    }
-  /// 🔥 marquer installation terminée
-  static Future<void> setInstalled() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(FIRST_RUN_KEY, false);
+    InjectionUsecaseUser.init();
+    final usecaseUser = InjectionUsecaseUser.usecaseUser;
+    return LoginPage(usecaseUser: usecaseUser);
   }
+
+  // ===========================================================================
+  //   SIGNUP
+  // ===========================================================================
 
   static Widget signUp() {
     InjectionUsecaseUser.init();
@@ -101,19 +95,81 @@ class NavigationIntegrationFlowControllers {
     return SignUpPage(controller: controller, usecaseUser: usecaseUser);
   }
 
-  Widget goLoadingPage(Map<String, dynamic> configurations) {
-    saveConfiguration(configurations);
+  // ===========================================================================
+  //   LOADING PAGE → après validation RGPD
+  // ===========================================================================
+
+  Widget goLoadingPage(Map<String, Object?> configurations) {
+    // Lance la sauvegarde en arrière-plan (async, ne bloque pas la nav)
+    _saveAcademicConfiguration(configurations);
+
     return LoadingPage(onAction: (config) => finish(selectedIndex: 0));
   }
 
-  /// =======================     aller a Université   ============================
+  // ===========================================================================
+  //   SAVE CONFIGURATION — local + Firestore
+  // ===========================================================================
+
+  Future<void> _saveAcademicConfiguration(
+    Map<String, Object?> config,
+  ) async {
+    try {
+      // 1 - Construire le AcademicPath
+      final academicPath = buildAcademicPath(config);
+
+      // 2 - Construire le AcademicAccount (actif)
+      final account = AcademicAccount(
+        academicPath: academicPath,
+        isActive: true,
+      );
+
+      // 3 - Sauvegarder localement dans academic_accounts.json
+      await AcademicAccountsService.addOrUpdateAccount(account);
+      debugPrint(">>> [saveConfiguration] Compte académique sauvegardé localement");
+
+      // 4 - Récupérer l'UID de l'utilisateur connecté
+      final user = await LocalStorageService.getUser();
+      if (user == null) {
+        debugPrint(">>> [saveConfiguration] ⚠️ Utilisateur local introuvable, pas de sync Firestore");
+        return;
+      }
+
+      // 5 - Charger TOUS les comptes locaux et les envoyer sur Firestore
+      final allAccounts = await AcademicAccountsService.loadAccounts();
+      await firestoreService.saveAcademicAccounts(user.uid, allAccounts);
+      debugPrint(">>> [saveConfiguration] ✅ ${allAccounts.length} compte(s) sauvegardé(s) sur Firestore");
+
+      // 6 - Mettre à jour l'AppState
+      await LocalAppStateService.save(
+        AppState(
+          isRegistered: true,
+          academicConfigured: true,
+          documentsSynced: false,
+        ),
+      );
+      debugPrint(">>> [saveConfiguration] ✅ AppState mis à jour : academicConfigured = true");
+
+    } catch (e) {
+      debugPrint(">>> [saveConfiguration] ❌ Erreur : $e");
+      // En cas d'erreur Firestore, on sauvegarde quand même l'état local
+      await LocalAppStateService.save(
+        AppState(
+          isRegistered: true,
+          academicConfigured: true, // local OK même si Firestore a échoué
+          documentsSynced: false,
+        ),
+      );
+    }
+  }
+
+  // ===========================================================================
+  //   FLOW UNIVERSITÉ → FACULTÉ → FILIÈRE → NIVEAU → VALIDATION
+  // ===========================================================================
+
   Widget goUniversityIntegration(
     List<UniversiteModelIntegration> universites,
     Map<String, Object?> config,
   ) {
-    // final universites = await universityRepositories.getAllUniversities();
-    // final universites = await universityRepositories.getAllUniversities();
-
     return UserChooseUniversitiesPage(
       configurations: config,
       universites: universites,
@@ -121,16 +177,11 @@ class NavigationIntegrationFlowControllers {
       onAction: (faculters, config) => goFaculterIntegration(faculters, config),
     );
   }
-  //============================================================================
 
-  /// ======================      aller a Faculté      ==========================
   Widget goFaculterIntegration(
     List<FaculterModelIntegretion> faculters,
     Map<String, Object?> config,
   ) {
-    // final faculte = config['faculte'] as FaculterModelIntegretion;
-    // final id = faculte.getId();
-    // final facultes = await faculterRepositories.getAllFaculter(id);
     return UserChooseFaculterPage(
       configurations: config,
       facultes: faculters,
@@ -138,16 +189,11 @@ class NavigationIntegrationFlowControllers {
       onAction: (filliers, config) => goFiliereIntegration(filliers, config),
     );
   }
-  //============================================================================
 
-  /// ======================      aller a Filière      =========================
   Widget goFiliereIntegration(
     List<FilliereModelIntegration> fillieres,
     Map<String, Object?> config,
   ) {
-    // final filliere = config['filliere'] as FilliereModelIntegration;
-    // final id = filliere.getId();
-    // final fillieres = await filliereRepositories.getAlFilliere(id);
     return UserChooseFillierePage(
       configurations: config,
       fillieres: fillieres,
@@ -155,25 +201,18 @@ class NavigationIntegrationFlowControllers {
       onAction: (niveaux, config) => goNiveauIntegration(niveaux, config),
     );
   }
-  //============================================================================
 
-  ///  =======================     aller a Niveau   ============================
   Widget goNiveauIntegration(
     List<NiveauModelIntegraation> niveaux,
     Map<String, Object?> config,
   ) {
-    // final niveau = config['niveau'] as ;
-    // final id = niveau.getId();
-    // final niveaux = await niveauRepositories.getAllNiveau(id);
     return UserChooseNiveauPage(
       configurations: config,
       niveaux: niveaux,
       onAction: (config) => goValidationIntegration(config),
     );
   }
-  //============================================================================
 
-  /// =======================     aller a Validation RGPD   ====================
   Widget goValidationIntegration(Map<String, Object?> config) {
     return UserValidationContratPage(
       configurations: config,
@@ -181,64 +220,57 @@ class NavigationIntegrationFlowControllers {
         "Conditions d'utilisation ...",
         "Politique de confidentialité ...",
       ],
-      // onAction: (config) => finish(selectedIndex: 0),
       onAction: (config) => goLoadingPage(config),
     );
   }
-  //============================================================================
 
-  /// =====================     allergpdr a AceuilUe   =============================
+  // ===========================================================================
+  //   FINISH — page d'accueil
+  // ===========================================================================
+
   static Widget finish({int? selectedIndex}) {
     selectedIndex ??= 0;
-    // ------------    injection des dependences pour accueil     --------------
+
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
     InjectionUsecaseGroupe.init();
     InjectionUsecaseUser.init();
     InjectionUsecaseCours.init();
     InjectionUsecaseExamens.init();
+
     final usercaseExamens = InjectionUsecaseExamens.usecaseExamens;
-    final usecaseCours = InjectionUsecaseCours.usecaseCours;
-    final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
-    final usecaseGroupe = InjectionUsecaseGroupe.usecaseGroupe;
-    final usecaseUe = InjectionUsecaseUe.usecaseUe;
-    final usecaseUser = InjectionUsecaseUser.usecaseUser;
+    final usecaseCours    = InjectionUsecaseCours.usecaseCours;
+    final usecaseFile     = InjectionUsecaseFile.usecaseDataFile;
+    final usecaseGroupe   = InjectionUsecaseGroupe.usecaseGroupe;
+    final usecaseUe       = InjectionUsecaseUe.usecaseUe;
+    final usecaseUser     = InjectionUsecaseUser.usecaseUser;
 
     final floatingButtonsItems = [
       FloatingBoutonsItemEntiter(
         icon: Icons.calendar_today,
         label: "Semestre 1",
         onPressed: (context) {
-          Navigator.push(
-            context,
-            PageRouteBuilder(
-              pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
-            ),
-          );
-        }, //=> usecaseUe.goToAddUePage(context),
+          Navigator.push(context, PageRouteBuilder(
+            pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
+          ));
+        },
       ),
       FloatingBoutonsItemEntiter(
         icon: Icons.calendar_month,
         label: "Semestre 2",
         onPressed: (context) {
-          Navigator.push(
-            context,
-            PageRouteBuilder(
-              pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
-            ),
-          );
-        }, //=> usecaseUe.goToAddUePage(context),
+          Navigator.push(context, PageRouteBuilder(
+            pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
+          ));
+        },
       ),
       FloatingBoutonsItemEntiter(
         icon: Icons.inventory,
         label: "Groupes",
         onPressed: (context) {
-          Navigator.push(
-            context,
-            PageRouteBuilder(
-              pageBuilder: (_, __, ___) => usecaseGroupe.goToAddGroupePage(),
-            ),
-          );
+          Navigator.push(context, PageRouteBuilder(
+            pageBuilder: (_, __, ___) => usecaseGroupe.goToAddGroupePage(),
+          ));
         },
       ),
       FloatingBoutonsItemEntiter(
@@ -252,11 +284,6 @@ class NavigationIntegrationFlowControllers {
         onPressed: (context) {},
       ),
     ];
-    // return HomePageEnseignant(
-    //   usecaseCours: usecaseCours,
-    //   usecaseExamens: usercaseExamens,
-    //   usecaseUser: usecaseUser,
-    // );
 
     return AcueilUePage(
       items: floatingButtonsItems,
@@ -269,35 +296,15 @@ class NavigationIntegrationFlowControllers {
       selectedIndex: selectedIndex,
     );
   }
-  //============================================================================
 
-  //=========================     aller a Validation RGPD   ====================
-  Future<void> saveConfiguration(Map<String, Object?> config) async {
-    final prefs = await SharedPreferences.getInstance();
+  // ===========================================================================
+  //   NAVIGATION VERS LES FICHIERS
+  // ===========================================================================
 
-    //------- marquer premier lancement terminé
-    await prefs.setBool('isFirstLaunch', false);
-
-    //------- convertir en JSON
-    final jsonString = jsonEncode(config);
-
-    //------- écrire le fichier local
-    final directory = await getApplicationDocumentsDirectory();
-
-    final file = File('${directory.path}/userIntegration.json');
-
-    await file.writeAsString(jsonString);
-
-    print("CONFIGURATION SAUVEGARDEE ✔️");
-  }
-
-  //============================================================================
-
-  //=============  aller a la page des fichier depuis sousGrupe    ==============
   Widget goFileOfSousGroupe(GroupesEntiter ge) {
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
-    final usecaseUe = InjectionUsecaseUe.usecaseUe;
+    final usecaseUe   = InjectionUsecaseUe.usecaseUe;
     final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
     return FilePage(
       usecaseUe: usecaseUe,
@@ -309,7 +316,7 @@ class NavigationIntegrationFlowControllers {
   Widget goFileCours(Cours c) {
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
-    final usecaseUe = InjectionUsecaseUe.usecaseUe;
+    final usecaseUe   = InjectionUsecaseUe.usecaseUe;
     final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
     return FilePage(
       usecaseUe: usecaseUe,
@@ -321,7 +328,7 @@ class NavigationIntegrationFlowControllers {
   Widget goFileExamens(ExamensEntiter exam) {
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
-    final usecaseUe = InjectionUsecaseUe.usecaseUe;
+    final usecaseUe   = InjectionUsecaseUe.usecaseUe;
     final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
     return FilePage(
       usecaseUe: usecaseUe,

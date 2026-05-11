@@ -32,7 +32,7 @@ class _SousGroupePageState extends State<SousGroupePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: MyDrawer.hamburger(context),
+      drawer: MyDrawer(),
 
       // IMPORTANT : SUPPRESSION PADDING GLOBAL
       body: CustomScrollView(

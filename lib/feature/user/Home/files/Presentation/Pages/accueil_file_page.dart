@@ -68,7 +68,7 @@ class _FilePageState extends State<FilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: MyDrawer.hamburger(context),
+      drawer: MyDrawer(),
       // FutureBuilder(
       //   future: Future.wait([
       //     widget.usecaseUe.getInfosProfile(),

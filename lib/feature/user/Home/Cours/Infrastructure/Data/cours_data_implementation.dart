@@ -21,6 +21,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
       nomUe: "Algorithmique",
     ),
     enseignantEntite: EnseignantEntite(
+    
       matricule: "ENS001",
       numero: "690000001",
       specialiter: "Informatique",
@@ -28,7 +29,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
       prenomUser: "Jean",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "jean@uni.cm",
       device_id: "dev1",
       uid: '',
@@ -48,6 +49,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
       nomUe: "Programmation Orientée Objet",
     ),
     enseignantEntite: EnseignantEntite(
+    
       matricule: "ENS002",
       numero: "690000002",
       specialiter: "Génie Logiciel",
@@ -55,7 +57,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
       prenomUser: "Paul",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "paul@uni.cm",
       device_id: "dev2", 
       uid: '',
@@ -75,6 +77,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
       nomUe: "Réseaux Informatiques",
     ),
     enseignantEntite: EnseignantEntite(
+    
       matricule: "ENS003",
       numero: "690000003",
       specialiter: "Réseaux",
@@ -82,7 +85,7 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
       prenomUser: "Alice",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "alice@uni.cm",
       device_id: "dev3", 
       uid: '',
@@ -103,13 +106,14 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
     ),
     enseignantEntite: EnseignantEntite(
       matricule: "ENS004",
+    
       numero: "690000004",
       specialiter: "Data",
       nomUser: "Fouda",
       prenomUser: "Marie",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "marie@uni.cm",
       device_id: "dev4", 
       uid: '',
@@ -130,13 +134,14 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
     ),
     enseignantEntite: EnseignantEntite(
       matricule: "ENS005",
+    
       numero: "690000005",
       specialiter: "Web",
       nomUser: "Abena",
       prenomUser: "David",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "david@uni.cm",
       device_id: "dev5", 
       uid: '',
@@ -157,13 +162,14 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
     ),
     enseignantEntite: EnseignantEntite(
       matricule: "ENS006",
+    
       numero: "690000006",
       specialiter: "Mobile",
       nomUser: "Tchameni",
       prenomUser: "Eric",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "eric@uni.cm",
       device_id: "dev6", 
       uid: '',
@@ -184,13 +190,14 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
     ),
     enseignantEntite: EnseignantEntite(
       matricule: "ENS007",
+    
       numero: "690000007",
       specialiter: "IA",
       nomUser: "Nlend",
       prenomUser: "Sophie",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "sophie@uni.cm",
       device_id: "dev7", 
       uid: '',
@@ -211,13 +218,14 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
     ),
     enseignantEntite: EnseignantEntite(
       matricule: "ENS008",
+    
       numero: "690000008",
       specialiter: "CyberSécurité",
       nomUser: "Onana",
       prenomUser: "Kevin",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "kevin@uni.cm",
       device_id: "dev8", 
       uid: '',
@@ -238,13 +246,14 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
     ),
     enseignantEntite: EnseignantEntite(
       matricule: "ENS009",
+    
       numero: "690000009",
       specialiter: "Système",
       nomUser: "Etoa",
       prenomUser: "Luc",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "luc@uni.cm",
       device_id: "dev9", 
       uid: '',
@@ -265,13 +274,14 @@ class CoursGetAllImpl implements CoursGetAllRepositories {
     ),
     enseignantEntite: EnseignantEntite(
       matricule: "ENS010",
+    
       numero: "690000010",
       specialiter: "Cloud",
       nomUser: "Biloa",
       prenomUser: "Anne",
       roles: [],
       password: "",
-      photo: "",
+      // photo: "",
       email: "anne@uni.cm",
       device_id: "dev10",
        uid: '',

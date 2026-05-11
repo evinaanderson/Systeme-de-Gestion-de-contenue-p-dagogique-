@@ -87,7 +87,7 @@ class _SectionPageState extends State<SectionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: MyDrawer.hamburger(context),
+      drawer: MyDrawer(),
       
       // IMPORTANT : SUPPRESSION PADDING GLOBAL
       body: CustomScrollView(

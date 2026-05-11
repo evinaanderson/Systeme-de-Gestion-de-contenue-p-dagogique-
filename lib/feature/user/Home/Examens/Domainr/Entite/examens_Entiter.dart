@@ -29,7 +29,7 @@ class ExamensEntiter {
   String getDescription() => description;
   DateTime getDate() => date;
 
-  String getPhotoEnseignant() => eE.getPhoto();
+  // String getPhotoEnseignant() => eE.getPhoto();
   String getNomEnseignant() => eE.getNom();
   String getPrenomEnseignant() => eE.getPrenom();
   String getTypeExamens() => type.getLibelle();

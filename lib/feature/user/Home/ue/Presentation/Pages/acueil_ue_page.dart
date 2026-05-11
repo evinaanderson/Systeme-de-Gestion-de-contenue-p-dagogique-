@@ -60,7 +60,7 @@ class _AcueilUePageState extends State<AcueilUePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: MyDrawer.hamburger(context),
+      drawer: MyDrawer(),
       appBar: MyAppBar(
         selectedIndex: widget.selectedIndex,
         onTabChanged: (i) => setState(() => widget.selectedIndex = i),

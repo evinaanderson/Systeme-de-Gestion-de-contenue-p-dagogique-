@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
+import 'package:sgcp/feature/user/user/Domain/entite/app_state.dart';
+import 'package:sgcp/feature/user/user/Infrastructure/data/local_app_state_service.dart';
 
 class LoadingPage extends StatefulWidget {
   final Widget Function(Map<String, dynamic> configurations) onAction;
@@ -31,29 +34,29 @@ class _LoadingPageState extends State<LoadingPage> {
   void initState() {
     super.initState();
 
-    _startFakeLoading(); // 🔹 Mode actuel
-    // _startFirebaseLoading(); // 🔹 Mode futur
+    //_startFakeLoading(); // 🔹 Mode actuel
+    _startFirebaseLoading(); // 🔹 Mode futur
   }
 
   /// 🔹 MODE ACTUEL (simulation)
-  void _startFakeLoading() {
-    const interval = Duration(milliseconds: 100);
+  // void _startFakeLoading() {
+  //   const interval = Duration(milliseconds: 100);
 
-    _timer = Timer.periodic(interval, (timer) {
-      setState(() {
-        _progress += interval.inMilliseconds / widget.duration.inMilliseconds;
-      });
+  //   _timer = Timer.periodic(interval, (timer) {
+  //     setState(() {
+  //       _progress += interval.inMilliseconds / widget.duration.inMilliseconds;
+  //     });
 
-      if (_progress >= 1.0) {
-        _progress = 1.0;
-        timer.cancel();
-        _goToNextPage();
-      }
-    });
-  }
+  //     if (_progress >= 1.0) {
+  //       _progress = 1.0;
+  //       timer.cancel();
+  //       _goToNextPage();
+  //     }
+  //   });
+  // }
 
   /// 🔹 MODE FUTUR (Firebase réel)
-  /*
+  
   Future<void> _startFirebaseLoading() async {
     try {
       // Exemple de logique :
@@ -65,7 +68,7 @@ class _LoadingPageState extends State<LoadingPage> {
 
       for (int i = 0; i < totalFiles; i++) {
         // 🔽 Exemple Firebase
-        // await FirebaseFirestore.instance.collection('docs').doc('id').get();
+        await FirebaseFirestore.instance.collection('docs').doc('id').get();
 
         await Future.delayed(Duration(milliseconds: 500)); // simulation
 
@@ -75,17 +78,27 @@ class _LoadingPageState extends State<LoadingPage> {
           _progress = loadedFiles / totalFiles;
         });
       }
-
+      
       _goToNextPage();
 
     } catch (e) {
       print("Erreur chargement: $e");
     }
   }
-  */
+  
 
-  void _goToNextPage() {
+  Future<void> _goToNextPage() async {
     if (!mounted) return;
+
+    final state = await LocalAppStateService.load();
+
+    await LocalAppStateService.save(
+      AppState(
+        isRegistered: true,
+        academicConfigured: true,
+        documentsSynced: true,
+      ),
+    );
 
     Navigator.pushReplacement(
       context,

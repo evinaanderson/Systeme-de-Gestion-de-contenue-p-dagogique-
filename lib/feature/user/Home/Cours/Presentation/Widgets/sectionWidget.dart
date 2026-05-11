@@ -78,9 +78,9 @@ class _SectionWidgetState extends State<SectionWidget> {
                           children: [
                             CircleAvatar(
                               radius: 20,
-                              backgroundImage: AssetImage(
-                                cours.getImageEnseignant(),
-                              ),
+                              // backgroundImage: AssetImage(
+                              //   // cours.getImageEnseignant(),
+                              // ),
                             ),
                             const SizedBox(width: 4),
                             Text(
