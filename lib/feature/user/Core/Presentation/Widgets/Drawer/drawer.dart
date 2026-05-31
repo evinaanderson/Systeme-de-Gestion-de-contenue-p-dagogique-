@@ -182,8 +182,7 @@ class _MyDrawerState extends State<MyDrawer> {
 
                             decoration: BoxDecoration(
 
-                              borderRadius:
-                                  BorderRadius.circular(
+                              borderRadius: BorderRadius.circular(
                                 14,
                               ),
 

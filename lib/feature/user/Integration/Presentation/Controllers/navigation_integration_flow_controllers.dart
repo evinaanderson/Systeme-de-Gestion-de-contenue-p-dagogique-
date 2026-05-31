@@ -58,19 +58,33 @@ class NavigationIntegrationFlowControllers {
 
   AcademicPath buildAcademicPath(Map<String, Object?> config) {
     final universite = config['universite'] as UniversiteModelIntegration;
-    final faculte   = config['faculte']    as FaculterModelIntegretion;
-    final filiere   = config['filliere']   as FilliereModelIntegration;
-    final niveau    = config['niveau']     as NiveauModelIntegraation;
+    final faculte = config['faculte'] as FaculterModelIntegretion;
+    final filiere = config['filliere'] as FilliereModelIntegration;
+    final niveau = config['niveau'] as NiveauModelIntegraation;
+    final matricule = config['matricule'] as String;
 
     return AcademicPath(
       universiteId: universite.id.toString(),
       universiteNom: universite.nom,
+      universiteCode: universite.code,
       faculteId: faculte.id.toString(),
       faculteNom: faculte.nom,
+      faculteCode: faculte.code,
+      // ── Département : porté par FilliereModelIntegration ──
+      departementId: filiere.departementId,
+      departementNom: filiere.departementNom,
+      departementCode: filiere.codeDep,
       filiereId: filiere.id.toString(),
-      filiereNom: filiere.description,
+      filiereNom: filiere.nom,
+      filiereCode: filiere.codeFil,
+      // ── Cycle : porté par NiveauModelIntegraation ──────────
+      cycleId: niveau.cycleId,
+      cycleNom: niveau.cycleNom,
+      cycleCode: niveau.codecycle,
       niveauId: niveau.id.toString(),
       niveauNom: niveau.nom,
+      niveauCode: niveau.codeNiveau,
+      matricule: matricule,
     );
   }
 
@@ -98,24 +112,28 @@ class NavigationIntegrationFlowControllers {
   // ===========================================================================
   //   LOADING PAGE → après validation RGPD
   // ===========================================================================
-
   Widget goLoadingPage(Map<String, Object?> configurations) {
-    // Lance la sauvegarde en arrière-plan (async, ne bloque pas la nav)
-    _saveAcademicConfiguration(configurations);
-
-    return LoadingPage(onAction: (config) => finish(selectedIndex: 0));
+    // Retourner une page intermédiaire qui attend la sauvegarde
+    return _SavingPage(
+      configurations: configurations,
+      onSaved: () =>
+          LoadingPage(onAction: (config) => finish(selectedIndex: 0)),
+      saveConfiguration: _saveAcademicConfiguration,
+    );
   }
 
   // ===========================================================================
   //   SAVE CONFIGURATION — local + Firestore
   // ===========================================================================
 
-  Future<void> _saveAcademicConfiguration(
-    Map<String, Object?> config,
-  ) async {
+  Future<void> _saveAcademicConfiguration(Map<String, Object?> config) async {
     try {
       // 1 - Construire le AcademicPath
       final academicPath = buildAcademicPath(config);
+
+      print(
+        "==============================   code le l'universite enregistrer dana la base de donnees : ${academicPath.universiteCode}",
+      );
 
       // 2 - Construire le AcademicAccount (actif)
       final account = AcademicAccount(
@@ -125,19 +143,25 @@ class NavigationIntegrationFlowControllers {
 
       // 3 - Sauvegarder localement dans academic_accounts.json
       await AcademicAccountsService.addOrUpdateAccount(account);
-      debugPrint(">>> [saveConfiguration] Compte académique sauvegardé localement");
+      debugPrint(
+        ">>> [saveConfiguration] Compte académique sauvegardé localement",
+      );
 
       // 4 - Récupérer l'UID de l'utilisateur connecté
       final user = await LocalStorageService.getUser();
       if (user == null) {
-        debugPrint(">>> [saveConfiguration] ⚠️ Utilisateur local introuvable, pas de sync Firestore");
+        debugPrint(
+          ">>> [saveConfiguration] ⚠️ Utilisateur local introuvable, pas de sync Firestore",
+        );
         return;
       }
 
       // 5 - Charger TOUS les comptes locaux et les envoyer sur Firestore
       final allAccounts = await AcademicAccountsService.loadAccounts();
       await firestoreService.saveAcademicAccounts(user.uid, allAccounts);
-      debugPrint(">>> [saveConfiguration] ✅ ${allAccounts.length} compte(s) sauvegardé(s) sur Firestore");
+      debugPrint(
+        ">>> [saveConfiguration] ✅ ${allAccounts.length} compte(s) sauvegardé(s) sur Firestore",
+      );
 
       // 6 - Mettre à jour l'AppState
       await LocalAppStateService.save(
@@ -147,8 +171,9 @@ class NavigationIntegrationFlowControllers {
           documentsSynced: false,
         ),
       );
-      debugPrint(">>> [saveConfiguration] ✅ AppState mis à jour : academicConfigured = true");
-
+      debugPrint(
+        ">>> [saveConfiguration] ✅ AppState mis à jour : academicConfigured = true",
+      );
     } catch (e) {
       debugPrint(">>> [saveConfiguration] ❌ Erreur : $e");
       // En cas d'erreur Firestore, on sauvegarde quand même l'état local
@@ -239,38 +264,47 @@ class NavigationIntegrationFlowControllers {
     InjectionUsecaseExamens.init();
 
     final usercaseExamens = InjectionUsecaseExamens.usecaseExamens;
-    final usecaseCours    = InjectionUsecaseCours.usecaseCours;
-    final usecaseFile     = InjectionUsecaseFile.usecaseDataFile;
-    final usecaseGroupe   = InjectionUsecaseGroupe.usecaseGroupe;
-    final usecaseUe       = InjectionUsecaseUe.usecaseUe;
-    final usecaseUser     = InjectionUsecaseUser.usecaseUser;
+    final usecaseCours = InjectionUsecaseCours.usecaseCours;
+    final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
+    final usecaseGroupe = InjectionUsecaseGroupe.usecaseGroupe;
+    final usecaseUe = InjectionUsecaseUe.usecaseUe;
+    final usecaseUser = InjectionUsecaseUser.usecaseUser;
 
     final floatingButtonsItems = [
       FloatingBoutonsItemEntiter(
         icon: Icons.calendar_today,
         label: "Semestre 1",
         onPressed: (context) {
-          Navigator.push(context, PageRouteBuilder(
-            pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
-          ));
+          Navigator.push(
+            context,
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
+            ),
+          );
         },
       ),
       FloatingBoutonsItemEntiter(
         icon: Icons.calendar_month,
         label: "Semestre 2",
         onPressed: (context) {
-          Navigator.push(context, PageRouteBuilder(
-            pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
-          ));
+          Navigator.push(
+            context,
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => usecaseUe.goToAddUePage(context),
+            ),
+          );
         },
       ),
       FloatingBoutonsItemEntiter(
         icon: Icons.inventory,
         label: "Groupes",
         onPressed: (context) {
-          Navigator.push(context, PageRouteBuilder(
-            pageBuilder: (_, __, ___) => usecaseGroupe.goToAddGroupePage(),
-          ));
+          Navigator.push(
+            context,
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => usecaseGroupe.goToAddGroupePage(),
+            ),
+          );
         },
       ),
       FloatingBoutonsItemEntiter(
@@ -304,7 +338,7 @@ class NavigationIntegrationFlowControllers {
   Widget goFileOfSousGroupe(GroupesEntiter ge) {
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
-    final usecaseUe   = InjectionUsecaseUe.usecaseUe;
+    final usecaseUe = InjectionUsecaseUe.usecaseUe;
     final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
     return FilePage(
       usecaseUe: usecaseUe,
@@ -316,7 +350,7 @@ class NavigationIntegrationFlowControllers {
   Widget goFileCours(Cours c) {
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
-    final usecaseUe   = InjectionUsecaseUe.usecaseUe;
+    final usecaseUe = InjectionUsecaseUe.usecaseUe;
     final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
     return FilePage(
       usecaseUe: usecaseUe,
@@ -328,12 +362,67 @@ class NavigationIntegrationFlowControllers {
   Widget goFileExamens(ExamensEntiter exam) {
     InjectionUsecaseUe.init();
     InjectionUsecaseFile.init();
-    final usecaseUe   = InjectionUsecaseUe.usecaseUe;
+    final usecaseUe = InjectionUsecaseUe.usecaseUe;
     final usecaseFile = InjectionUsecaseFile.usecaseDataFile;
     return FilePage(
       usecaseUe: usecaseUe,
       usecaseDataFile: usecaseFile,
       fetchFiles: () => usecaseFile.getAllFileForExamens(exam),
+    );
+  }
+}
+
+class _SavingPage extends StatefulWidget {
+  final Map<String, Object?> configurations;
+  final Widget Function() onSaved;
+  final Future<void> Function(Map<String, Object?>) saveConfiguration;
+
+  const _SavingPage({
+    required this.configurations,
+    required this.onSaved,
+    required this.saveConfiguration,
+  });
+
+  @override
+  State<_SavingPage> createState() => _SavingPageState();
+}
+
+class _SavingPageState extends State<_SavingPage> {
+  @override
+  void initState() {
+    super.initState();
+    _save();
+  }
+
+  Future<void> _save() async {
+    // ← AWAIT : on attend que le compte soit réellement écrit
+    await widget.saveConfiguration(widget.configurations);
+
+    if (!mounted) return;
+    // Maintenant que le compte est sauvegardé, on navigue vers LoadingPage
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => widget.onSaved()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Écran de transition minimaliste pendant la sauvegarde (~500ms)
+    return const Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(height: 16),
+            Text(
+              "Enregistrement du parcours...",
+              style: TextStyle(fontSize: 14),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

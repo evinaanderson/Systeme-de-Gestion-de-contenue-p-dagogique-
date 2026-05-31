@@ -7,6 +7,7 @@ import 'package:sgcp/feature/user/Integration/infrastructure/implementaion/integ
 import 'package:sgcp/feature/user/Integration/infrastructure/implementaion/integration_get_all_universiter.dart';
 import 'package:sgcp/feature/user/user/Infrastructure/data/firestore_service.dart';
 
+
 class AppInjection {
   static late UniversityRepositories universityRepo;
   static late FaculterRepositories faculterRepo;
@@ -32,27 +33,3 @@ class AppInjection {
     );
   }
 }
-
-
-// class AppInjection {
-//   final UniversityRepositories universityRepo;
-//   final FaculterRepositories faculterRepo;
-//   final FilliereRepositories filliereRepo;
-//   final NiveauRepositories niveauRepo;
-
-//   late final NavigationIntegrationFlowControllers navigationFlow;
-
-//   AppInjection({
-//     required this.universityRepo,
-//     required this.faculterRepo,
-//     required this.filliereRepo,
-//     required this.niveauRepo,
-//   }) {
-//     navigationFlow = NavigationIntegrationFlowControllers(
-//       universityRepositories: universityRepo,
-//       faculterRepositories: faculterRepo,
-//       filliereRepositories: filliereRepo,
-//       niveauRepositories: niveauRepo,
-//     );
-//   }
-// }

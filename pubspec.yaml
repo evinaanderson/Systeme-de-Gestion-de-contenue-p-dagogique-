@@ -34,13 +34,13 @@ dependencies:
   sqflite: ^2.3.0
   crypto: ^3.0.2
   http: ^1.6.0
-  device_info_plus: ^12.4.0
+  device_info_plus: ^13.1.0
   hive: ^2.2.3
   path: ^1.9.0
   shared_preferences: ^2.2.2
   open_filex: ^4.4.0
   permission_handler: ^12.0.1
-  file_picker: ^11.0.2
+  file_picker: ^12.0.0-beta.3
   path_provider: ^2.1.2
   media_store_plus: ^0.1.3
   mime: ^2.0.0
@@ -117,6 +117,8 @@ flutter:
      - assets/images/icons/
      - assets/images/default/
      - assets/images/lotties/
+     - assets/images/default/Etudiant/DefaultGroupe/Groupe.jpeg
+     - assets/images/default/Etudiant/defaultUe/Ue.jpeg
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

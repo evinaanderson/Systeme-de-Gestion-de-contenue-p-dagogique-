@@ -1,3 +1,8 @@
+// ============================================================
+// ue_repositories.dart — SGCP v3
+// Ajout : UeRefreshRepositories (mise à niveau d'une UE)
+// ============================================================
+
 import 'package:sgcp/feature/user/Home/ue/Domain/entite/ue_entite.dart';
 
 abstract class UeUpdateRepositories {
@@ -9,45 +14,21 @@ abstract class UeDeleteRepositories {
 }
 
 abstract class UeReadRepositories {
-  Future<List<UeEntite>> readAllSemestre2();
-
   Future<List<UeEntite>> readAllSemestre1();
-
-  Future<UeEntite> readForId(int id);
-
+  Future<List<UeEntite>> readAllSemestre2();
+  Future<UeEntite> readForCodeUe(String codeUe);
   Future<List<UeEntite>> readForArgument(String nameForArgument, String value);
 }
 
 abstract class UeAddRepositories {
-  Future<bool> add(List<String> chamts);
-  bool controleChamts(List<String> chamts);
+  Future<bool> add(List<String> champs);
+  bool controleChamts(List<String> champs);
 }
 
-abstract class UserRepositories {
-  Future<Map<String, dynamic>> getInfosProfile();
-  Future<Map<String, dynamic>> getInfosCompte();
-  Future<List<Map<String, String>>> getAllCompte();
+/// Mise à niveau d'une UE :
+/// Vérifie sur Firestore/Storage si de nouveaux documents existent
+/// (image, cours, examens) et les télécharge/met à jour localement.
+abstract class UeRefreshRepositories {
+  /// Lance la mise à niveau et retourne true si des mises à jour ont été trouvées.
+  Future<bool> refresh(UeEntite ue);
 }
-
-
-
-
-
-
-                    // if (confirme) {
-                    //   await widget.deleteUe.execute(widget.ue.getId());
-                    //   if (widget.onDelete != null) {
-                    //     widget.onDelete!(widget.ue.getId());
-                    //   }
-                    //   CoreSnackbar.showMessage(
-                    //     context,
-                    //     "${nom} supprimer",
-                    //     isSuccess: true,
-                    //   );
-                    // } else {
-                    //   CoreSnackbar.showMessage(
-                    //     context,
-                    //     "suppression annulee",
-                    //     isSuccess: false,
-                    //   );
-                    // }

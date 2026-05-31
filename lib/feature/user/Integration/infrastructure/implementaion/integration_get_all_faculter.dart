@@ -1,10 +1,20 @@
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:sgcp/feature/user/Integration/Domaine/Repositories/integration_repositories.dart';
 import 'package:sgcp/feature/user/Integration/infrastructure/model/faculter_model_integretion.dart';
 
 class IntegrationGetAllFaculter implements FaculterRepositories{
   @override
-  Future<List<FaculterModelIntegretion>> getAllFaculter(int id) async {
-    return [ FaculterModelIntegretion(nom:"Faculter des sciences", id: 1, description: "situer dans la region du sud"), FaculterModelIntegretion(nom: "Faculter des sciences juridique et politique", id: 2, description: "situer au nord"), FaculterModelIntegretion(nom: "Isabee", id: 6, description: "situer au centre du pays")];
+  Future<List<FaculterModelIntegretion>> getAllFaculter(String idUniversite) async {
+    final snap = await FirebaseFirestore.instance
+        .collection('facultes')
+        .where('id_universite', isEqualTo: idUniversite)
+        .get();
+    return snap.docs.map((doc) => FaculterModelIntegretion(
+      id: doc.id,
+      nom: doc['nom_faculte'],
+      description: doc['description'],
+      code: doc['code'],
+    )).toList();
   }
 }

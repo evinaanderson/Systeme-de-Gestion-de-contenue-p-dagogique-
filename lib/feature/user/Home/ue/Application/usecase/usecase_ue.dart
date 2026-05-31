@@ -13,7 +13,6 @@ class UsecaseUe {
   final UeDeleteRepositories deleteRepositories;
   final UeReadRepositories readRepositories;
   final UeExportRepositories exportRepositories;
-  final UserRepositories userRepositories;
 
   UsecaseUe({
     required this.updateRepositories,
@@ -21,13 +20,13 @@ class UsecaseUe {
     required this.deleteRepositories,
     required this.readRepositories,
     required this.exportRepositories,
-    required this.userRepositories
   });
 
   Widget goToUpdateUePage(UeEntite ue) {
     return FormUpdatePage(
-      ue: ue, 
-      onPresse: (UeEntite ue,BuildContext context) => updateUe(ue, context));
+      ue: ue,
+      onPresse: (UeEntite ue, BuildContext context) => updateUe(ue, context),
+    );
   }
   // =============================================================================================
 
@@ -143,27 +142,6 @@ class UsecaseUe {
   }
   // =============================================================================================
 
-  // =========================    Obtentions des information du profile   ========================
-  Future<Map<String, dynamic>> getInfosProfile() async {
-    return await userRepositories.getInfosProfile();
-  }
-  // =============================================================================================
-
-  // ========================     Obtentions des information du compte    ========================
-  Future<Map<String, dynamic>> getInfosCompte() {
-    return userRepositories.getInfosCompte();
-  }
-  // =============================================================================================
-
-  // ========================    Obtentions des comptes        ===================================
-  Future<List<Map<String, String>>> getAllCompte() async {
-    return userRepositories.getAllCompte();
-  }
-
-  // =============================================================================================
-
-// =============================================================================================
-
   void isCorrecte(
     BuildContext context,
     bool valeur,
@@ -190,4 +168,7 @@ class UsecaseUe {
     }
   }
 
+  Future<bool> refreshUe(UeEntite ue) async {
+    return await false;
+  }
 }

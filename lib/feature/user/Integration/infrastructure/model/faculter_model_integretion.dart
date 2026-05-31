@@ -1,13 +1,15 @@
 class FaculterModelIntegretion {
   final String nom;
-  final int id;
+  final String id;
   final String description;
+  final String code;
   FaculterModelIntegretion({
     required this.id,
     required this.nom,
-    required this.description,
+    required this.description, 
+    required this.code,
   });
   String getNom() => nom;
-  int getId() => id;
+  String getId() => id;
   String getDescription() => description;
 }

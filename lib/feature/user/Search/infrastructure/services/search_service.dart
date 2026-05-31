@@ -1,4 +1,5 @@
 class SearchServiceApp {
+  
   Future<List<String>> fetchSuggestions(String query) async {
     await Future.delayed(const Duration(milliseconds: 400));
 

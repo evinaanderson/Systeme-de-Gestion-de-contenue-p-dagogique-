@@ -11,20 +11,18 @@ class Cours {
   final String _image;
   final int _id;
   final String _folderPath;
+  final String _pathOnline; 
   final DateTime date;
+  
   final int status;
   final int etats;
-  // int
-  // final DateTime annee;
 
-  //les methodes
-
-  //le constructeur de la classe
   Cours({
     String description = "Une description sur le cours",
     String image = "assets/images/albert-einstein-great.jpg",
     required int id,
     required String folderPath,
+    String pathOnline = '',
     required this.enseignantEntite,
     required this.date,
     required this.ue,
@@ -33,7 +31,9 @@ class Cours {
   }) : _description = description,
        _id = id,
        _image = image,
-       _folderPath = folderPath;
+       _folderPath = folderPath,
+       _pathOnline = pathOnline;
+       
 
   //les getters
   String getDescription() => _description;

@@ -5,6 +5,7 @@ class FileEntite {
   final String _description;
   final int _id;
   final String _path;
+  final String _pathOnline;
   bool _isLike;
 
   //les methodes de la classe
@@ -14,12 +15,14 @@ class FileEntite {
     String titre = 'titre du document',
     required String path,
     bool isLike = false,
+    String pathOnline = '',
     String section = '2025/2026',
     String description = 'nouveau fichoer enregistre',
     required int id,
   }) : _description = description,
        _id = id,
        _path = path,
+       _pathOnline = pathOnline,
        _session = section,
        _titre = titre,
        _isLike = isLike;
@@ -37,6 +40,7 @@ class FileEntite {
 
   bool getIsLike() => _isLike;
 
+  String getPathOnline() => _pathOnline;  
   //les setters
   void setIsLike() {
     _isLike = !_isLike;

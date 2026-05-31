@@ -54,7 +54,7 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
-  final TextEditingController matriculeController = TextEditingController();
+  // final TextEditingController matriculeController = TextEditingController();
   final TextEditingController prenomController = TextEditingController();
 
   List<UniversiteModelIntegration> universites = [];
@@ -93,7 +93,7 @@ class _SignUpPageState extends State<SignUpPage> {
       await widget.usecaseUser.inscription(
         nom: nameController.text.trim(),
         prenom: prenomController.text.trim(),
-        matricule: matriculeController.text.trim(),
+        // matricule: matriculeController.text.trim(),
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
         // localPhoto: localImagePath,
@@ -276,24 +276,6 @@ class _SignUpPageState extends State<SignUpPage> {
                   decoration: InputDecoration(
                     labelText: 'Prenom',
                     prefixIcon: const Icon(Icons.person),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                /// =========================
-                /// MATRICULE
-                /// =========================
-                TextFormField(
-                  controller: matriculeController,
-                  validator: (value) =>
-                      Validators.validateMatricule(value ?? ""),
-                  decoration: InputDecoration(
-                    labelText: 'Matricule',
-                    prefixIcon: const Icon(Icons.key),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

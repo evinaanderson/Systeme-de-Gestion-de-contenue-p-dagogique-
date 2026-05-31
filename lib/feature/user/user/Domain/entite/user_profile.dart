@@ -6,7 +6,7 @@ class UserProfile {
   final String prenomUser;
   final String uid;
   final String email;
-  final String? localPhoto;
+  String? localPhoto;
   final String? onlinePhoto;
   final String device_id;
   final String password;
@@ -51,6 +51,7 @@ class UserProfile {
 
     };
   }
+
   factory UserProfile.fromJson(
   Map<String, dynamic> json,
   ) {

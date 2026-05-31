@@ -15,13 +15,7 @@ class FilePage extends StatefulWidget {
   final Future<List<FileEntite>> Function() fetchFiles;
   final UsecaseUe usecaseUe;
   final UsecaseDataFile usecaseDataFile;
-  // final List<FloatingBoutonsItemEntiter> items;
-  // final List<FileEntite> listAudio;
-  // final List<FileEntite> listVideo;
-  // final List<FileEntite> listArchive;
-  // final List<FileEntite> listImage;
-  // final List<FileEntite> listAutre;
-  // final UsecaseDataFile dataFile;
+
   FilePage({
     super.key,
     required this.usecaseUe,
@@ -29,14 +23,6 @@ class FilePage extends StatefulWidget {
     required this.usecaseDataFile,
     this.isGroupe = false,
     this.selectedIndex = 0,
-    // required this.items,
-    // required this.dataFile,
-    // required this.listArchive,
-    // required this.listAudio,
-    // required this.listAutre,
-    // required this.listImage,
-    // required this.listPdf,
-    // required this.listVideo
   });
 
   @override

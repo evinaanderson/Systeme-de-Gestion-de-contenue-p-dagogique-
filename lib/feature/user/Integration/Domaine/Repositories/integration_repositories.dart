@@ -9,13 +9,13 @@ abstract class UniversityRepositories {
 }
 
 abstract class FaculterRepositories {
-  Future<List<FaculterModelIntegretion>> getAllFaculter(int id);
+  Future<List<FaculterModelIntegretion>> getAllFaculter(String id);
 }
 
 abstract class FilliereRepositories {
-  Future<List<FilliereModelIntegration>> getAlFilliere(int id);
+  Future<List<FilliereModelIntegration>> getAlFilliere(String id);
 }
 
 abstract class NiveauRepositories {
-  Future<List<NiveauModelIntegraation>> getAllNiveau(int id);
+  Future<List<NiveauModelIntegraation>> getAllNiveau(String id);
 }

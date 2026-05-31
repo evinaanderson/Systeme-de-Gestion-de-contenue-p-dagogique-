@@ -169,7 +169,7 @@ class _FormUpdatePageState extends State<FormUpdatePage> {
                           codeUe: confCodeUeController.text,
                           nomUe: confNameController.text,
                           description: confDescriptionController.text,
-                          image: "${_selectedImage?.path}",
+                          localImagePath: "${_selectedImage?.path}",
                           id: widget.ue.getId(),
                           folderPath: widget.ue.getFolderPath(),
                         );

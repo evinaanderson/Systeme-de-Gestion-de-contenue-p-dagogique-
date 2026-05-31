@@ -1,10 +1,15 @@
+// ============================================================
+// forms_add_groupe_page.dart — fix image par défaut
+// L'image de prévisualisation doit utiliser Image.asset()
+// directement, pas _buildImage() qui est prévu pour des tailles 52x52.
+// ============================================================
+
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 
 class FormsAddGroupePage extends StatefulWidget {
-  final Future<void> Function(List<String>, BuildContext) addGroupe;
-
+  final Future<bool> Function(List<String> chamts, BuildContext ctx) addGroupe;
   const FormsAddGroupePage({super.key, required this.addGroupe});
 
   @override
@@ -13,33 +18,82 @@ class FormsAddGroupePage extends StatefulWidget {
 
 class _FormsAddGroupePageState extends State<FormsAddGroupePage> {
   File? _selectedImage;
-  final ImagePicker _picker = ImagePicker();
-
-  Future<void> _pickImage() async {
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-
-    if (image != null) {
-      setState(() {
-        _selectedImage = File(image.path);
-      });
-    }
-  }
+  bool _isLoading = false;
 
   final _formKey = GlobalKey<FormState>();
-  final confTitreController = TextEditingController();
-  final confDescriptionController = TextEditingController();
+  final _titreController = TextEditingController();
+  final _descriptionController = TextEditingController();
+  final _picker = ImagePicker();
 
   @override
   void dispose() {
+    _titreController.dispose();
+    _descriptionController.dispose();
     super.dispose();
-    confTitreController.dispose();
-    confDescriptionController.dispose();
   }
 
+  Future<void> _pickImage() async {
+    final XFile? image = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 85,
+    );
+    if (image != null) setState(() => _selectedImage = File(image.path));
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    FocusScope.of(context).unfocus();
+    setState(() => _isLoading = true);
+
+    final success = await widget.addGroupe([
+      _titreController.text.trim(),
+      _descriptionController.text.trim(),
+      _selectedImage?.path ?? '',
+    ], context);
+
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+
+    if (success) {
+      Navigator.of(context).pop(true);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Erreur lors de la création du groupe."),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
+  // ── Widget image de prévisualisation pleine largeur ────────
+  Widget _buildPreview() {
+    if (_selectedImage != null) {
+      return Image.file(
+        _selectedImage!,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: 200,
+        errorBuilder: (_, __, ___) => _assetPreview(),
+      );
+    }
+    return _assetPreview();
+  }
+
+  Widget _assetPreview() => Image.asset(
+    'assets/images/default/Etudiant/DefaultGroupe/Groupe.jpeg',
+    fit: BoxFit.cover,
+    width: double.infinity,
+    height: 200,
+  );
+
+  @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.green,
+        backgroundColor: theme.primaryColor,
         title: const Text("Ajouter un Groupe"),
       ),
       body: Padding(
@@ -47,90 +101,123 @@ class _FormsAddGroupePageState extends State<FormsAddGroupePage> {
         child: Form(
           key: _formKey,
           child: SingleChildScrollView(
-            // 🔥 corrige aussi l’overflow
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Container(
-                  width: double.infinity,
-                  height: 200,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    color: Colors.grey[300],
-                    image: DecorationImage(
-                      image: _selectedImage != null
-                          ? FileImage(_selectedImage!)
-                          : const AssetImage("assets/images/tp.jpeg")
-                                as ImageProvider,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-
-                Positioned(
-                  bottom: 10,
-                  right: 10,
-                  child: GestureDetector(
-                    onTap: _pickImage,
-                    child: Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: Colors.black54,
-                        borderRadius: BorderRadius.circular(50),
+                // ── Image de prévisualisation ─────────────────
+                Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 200,
+                        child: _buildPreview(),
                       ),
-                      child: const Icon(Icons.camera_alt, color: Colors.white),
                     ),
-                  ),
+                    // Bouton caméra
+                    Positioned(
+                      bottom: 10,
+                      right: 10,
+                      child: GestureDetector(
+                        onTap: _isLoading ? null : _pickImage,
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.black54,
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                          child: const Icon(
+                            Icons.camera_alt,
+                            color: Colors.white,
+                            size: 22,
+                          ),
+                        ),
+                      ),
+                    ),
+                    // Label "Image par défaut"
+                    if (_selectedImage == null)
+                      Positioned(
+                        bottom: 10,
+                        left: 10,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black45,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Text(
+                            "Image par défaut",
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
 
-                Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  child: TextFormField(
-                    decoration: const InputDecoration(
-                      labelText: 'Titre',
-                      hintText: 'Entrer le Titre',
-                      border: OutlineInputBorder(),
-                    ),
-                    controller: confTitreController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return "Veuillez remplir le champ";
-                      }
-                      return null;
-                    },
+                const SizedBox(height: 16),
+
+                TextFormField(
+                  controller: _titreController,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    labelText: 'Titre *',
+                    hintText: 'Ex : Travaux Pratiques Java',
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.folder_outlined),
                   ),
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? "Champ obligatoire"
+                      : null,
                 ),
 
-                Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  child: TextFormField(
-                    maxLines: 3,
-                    decoration: const InputDecoration(
-                      labelText: 'Description',
-                      border: OutlineInputBorder(),
-                    ),
-                    controller: confDescriptionController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return "Veuillez remplir le champ";
-                      }
-                      return null;
-                    },
+                const SizedBox(height: 12),
+
+                TextFormField(
+                  controller: _descriptionController,
+                  maxLines: 3,
+                  textInputAction: TextInputAction.done,
+                  decoration: const InputDecoration(
+                    labelText: 'Description *',
+                    hintText: 'Décrivez le contenu de ce groupe…',
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.description_outlined),
                   ),
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? "Champ obligatoire"
+                      : null,
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
 
                 SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      if (_formKey.currentState!.validate()) {
-                        await widget.addGroupe([confTitreController.text, confDescriptionController.text, "${_selectedImage?.path}",], context);
-                      }
-                      FocusScope.of(context).unfocus();
-                    },
-                    child: const Text('Créer'),
+                  height: 52,
+                  child: ElevatedButton.icon(
+                    onPressed: _isLoading ? null : _submit,
+                    icon: _isLoading
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.add),
+                    label: Text(
+                      _isLoading ? "Création en cours…" : "Créer le groupe",
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
                   ),
                 ),
               ],

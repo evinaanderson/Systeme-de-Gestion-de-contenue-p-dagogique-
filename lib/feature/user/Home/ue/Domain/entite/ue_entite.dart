@@ -1,44 +1,127 @@
+// ============================================================
+// ue_entite.dart — fix cast SQLite
+// SQLite retourne parfois les entiers comme String selon la façon
+// dont ils ont été insérés. fromMap() doit gérer les deux cas.
+// ============================================================
+
 class UeEntite {
-  final String _codeUe;
-  final String _semestre;
-  final String _intituler;
-  final String _description;
-  final String _image;
-  final int _id;
-  final String _folderPath;
+  final int     id;
+  final String  codeUe;
+  final String  nomUe;
+  final String  description;
+  final String  semestre;
+  final String  folderPath;
+  final String  folderPathOnline;
+  final String? localImagePath;
+  final String  onlineImagePath;
+  final String  idModule;
+  final String  moduleLibelle;
+  final int     moduleCredit;
+  final DateTime? lastUpdatedAt;
 
-  //les methodes de la classe
+  const UeEntite({
+    required this.id,
+    required this.codeUe,
+    required this.nomUe,
+    required this.description,
+    this.semestre         = 'Semestre 1',
+    required this.folderPath,
+    this.folderPathOnline = '',
+    this.localImagePath,
+    this.onlineImagePath  = '',
+    this.idModule         = 'mod_fond',
+    this.moduleLibelle    = '',
+    this.moduleCredit     = 0,
+    this.lastUpdatedAt,
+  });
 
-  //les constructeure
-  UeEntite({
-    String semestre = 'semestre 1',
-    String codeUe = 'Code Ue',
-    String nomUe = "Nom de l'Ue",
-    String description = "Une description de l'Ue",
-    String image = "assets/images/default/Etudiant/defaultUe/Ue.jpeg",
-    required int id,
-    required String folderPath,
-  }) : _intituler = nomUe,
-       _semestre = semestre,
-       _codeUe = codeUe,
-       _description = description,
-       _image = image,
-       _id = id,
-       _folderPath = folderPath;
+  // ── Getters compatibilité ─────────────────────────────────
+  String   getCodeUe()      => codeUe;
+  String   getNomUe()       => nomUe;
+  String   getDescription() => description;
+  int      getId()          => id;
+  String   getFolderPath()  => folderPath;
+  String   getSemestre()    => semestre;
+  bool     get hasLocalImage =>
+      localImagePath != null && localImagePath!.isNotEmpty &&
+      !localImagePath!.startsWith('assets/');
 
-  //Les getters
-  String getCodeUe() => _codeUe;
+  String getImage() {
+    if (hasLocalImage) return localImagePath!;
+    return 'assets/images/default/Etudiant/defaultUe/Ue.jpeg';
+  }
 
-  String getNomUe() => _intituler;
+  // ============================================================
+  // fromMap — robuste : accepte int OU String pour les champs numériques
+  // ============================================================
+  factory UeEntite.fromMap(Map<String, dynamic> map) {
+    return UeEntite(
+      id:               _parseInt(map['id']),
+      codeUe:           _str(map['code_ue']),
+      nomUe:            _str(map['nom_ue']),
+      description:      _str(map['description']),
+      semestre:         _str(map['semestre'], fallback: 'Semestre 1'),
+      folderPath:       _str(map['folder_path']),
+      folderPathOnline: _str(map['folder_path_online']),
+      localImagePath:   map['local_image_path'] as String?,
+      onlineImagePath:  _str(map['online_image_path']),
+      idModule:         _str(map['id_module']),
+      moduleLibelle:    _str(map['module_libelle']),
+      moduleCredit:     _parseInt(map['module_credit']),
+      lastUpdatedAt:    map['last_updated_at'] != null
+          ? DateTime.tryParse(map['last_updated_at'] as String)
+          : null,
+    );
+  }
 
-  String getDescription() => _description;
+  // ── Helpers de parsing sûrs ───────────────────────────────
 
-  String getImage() => _image;
+  /// Convertit n'importe quelle valeur SQLite en int (0 si null/invalide).
+  static int _parseInt(dynamic v) {
+    if (v == null)           return 0;
+    if (v is int)            return v;
+    if (v is double)         return v.toInt();
+    if (v is String) {
+      return int.tryParse(v) ?? 0;
+    }
+    return 0;
+  }
 
-  int getId() => _id;
+  /// Convertit en String non-null.
+  static String _str(dynamic v, {String fallback = ''}) {
+    if (v == null)   return fallback;
+    if (v is String) return v;
+    return v.toString();
+  }
 
-  String getFolderPath() => _folderPath;
-
-  String getSemestre() => _semestre;
-  //les setters
+  // ── copyWith ──────────────────────────────────────────────
+  UeEntite copyWith({
+    int?      id,
+    String?   codeUe,
+    String?   nomUe,
+    String?   description,
+    String?   semestre,
+    String?   folderPath,
+    String?   folderPathOnline,
+    String?   localImagePath,
+    String?   onlineImagePath,
+    String?   idModule,
+    String?   moduleLibelle,
+    int?      moduleCredit,
+    DateTime? lastUpdatedAt,
+  }) => UeEntite(
+    id:               id               ?? this.id,
+    codeUe:           codeUe           ?? this.codeUe,
+    nomUe:            nomUe            ?? this.nomUe,
+    description:      description      ?? this.description,
+    semestre:         semestre         ?? this.semestre,
+    folderPath:       folderPath       ?? this.folderPath,
+    folderPathOnline: folderPathOnline  ?? this.folderPathOnline,
+    localImagePath:   localImagePath   ?? this.localImagePath,
+    onlineImagePath:  onlineImagePath  ?? this.onlineImagePath,
+    idModule:         idModule         ?? this.idModule,
+    moduleLibelle:    moduleLibelle    ?? this.moduleLibelle,
+    moduleCredit:     moduleCredit     ?? this.moduleCredit,
+    lastUpdatedAt:    lastUpdatedAt    ?? this.lastUpdatedAt,
+  );
 }

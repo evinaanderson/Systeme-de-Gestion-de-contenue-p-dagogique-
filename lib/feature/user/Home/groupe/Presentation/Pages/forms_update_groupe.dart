@@ -55,9 +55,11 @@ class _FormsUpdateGroupeState extends State<FormsUpdateGroupe> {
   }
 
   Widget build(BuildContext context) {
+    
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.green,
+        backgroundColor: theme.primaryColor,
         title: const Text("Ajouter un Groupe"),
       ),
       body: Padding(

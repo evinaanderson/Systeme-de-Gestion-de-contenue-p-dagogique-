@@ -29,7 +29,7 @@ class InjectionUsecaseFile {
       openFileRepositories: openFileRepo,
       likeDeLikeRepositories: likeDeLikeRepo,
       fileGetAllRecentRepositories: fileGetAllRecentRepo,
-      fileGetAll:  fileGetAllImplemete,
+      fileGetAll:  fileGetAllImplemete, 
       // fileAllForSectionRepositories: fileAllForSectionRepo,
       // fileServiceRepositories: fileServiceRepo,
     );

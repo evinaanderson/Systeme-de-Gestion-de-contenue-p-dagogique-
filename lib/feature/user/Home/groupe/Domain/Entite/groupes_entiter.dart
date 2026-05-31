@@ -1,5 +1,3 @@
-import 'package:flutter/painting.dart';
-
 class GroupesEntiter {
   String titre;
   String description;

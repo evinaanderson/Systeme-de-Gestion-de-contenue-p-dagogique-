@@ -45,26 +45,16 @@ class UsecaseSousGroupe {
 
 
   // =========================    Ajout d'un Groupe     ========================
-  Future<void> addGroupe(List<String> chamts, BuildContext context) async {
+  Future<bool> addGroupe(List<String> chamts, BuildContext context) async {
     if (addRepositories.controleChamts(chamts)) {
       bool success = await addRepositories.addGroupe(chamts);
-      operationIsCorrect(
-        success,
-        context,
-        "L'UE ${chamts[0]} : ${chamts[1]} a été ajouter avec succès",
-        "Échec lors de l'ajout",
-      );
-    } else {
-      CoreSnackbar.showMessage(
-        context,
-        "Échec Chamts invalide",
-        isSuccess: false,
-      );
+      return success;
     }
+    return false;
   }
   // ===========================================================================
 
-  // ===================    Mise a Jour d'un groupeq   =========================
+  // ===================    Mise a Jour d'un groupe    =========================
   Future<void> updateGroupe(GroupesEntiter groupe, BuildContext context) async {
     bool success = await updateRepositories.updateGroupe(groupe);
     if (success) {

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:sgcp/core/data/sgcp_database_local.dart';
 import 'package:sgcp/feature/user/Auth/data/datasources/auto_remote_datasource.dart';
 import 'package:sgcp/feature/user/Etudiant/Domaine/entiter/etudiant.dart';
 import 'package:sgcp/feature/user/Etudiant/Domaine/repositories/etudiant_repositories.dart';
@@ -46,7 +47,6 @@ class UsecaseUser {
     return await userProfileRepositories.getInfosUserProfile();
   }
 
- 
   // ===========================================================================
   //   CONNEXION
   // ===========================================================================
@@ -68,17 +68,45 @@ class UsecaseUser {
       throw Exception("Appareil non autorisé");
     }
 
+    // ======================================================
+    // TELECHARGEMENT IMAGE FIREBASE EN LOCAL
+    // ======================================================
+
+    if (user.onlinePhoto != null && user.onlinePhoto!.isNotEmpty) {
+      final localImage = await ImageLocalService.downloadAndSaveImage(
+        user.onlinePhoto!,
+      );
+
+      if (localImage != null) {
+        user.localPhoto = localImage;
+
+        debugPrint(">>> [connection] Image profil téléchargée : $localImage");
+      }
+    }
     // 4 - Sauvegarder le profil localement
     await LocalStorageService.saveUser(user);
     debugPrint(">>> [connection] Profil sauvegardé localement");
+    // 9 - Sauvegarde dans la base de donnees sql
+    debugPrint(">>> [inscription] Sauvegarde locale depuis la base de donnee sql  profil...");
+    await SgcpDatabase.instance.upsertUser({
+      'id': firebaseUser.uid,
+      'nom': user.nomUser,
+      'prenom': user.prenomUser,
+      'email': user.email,
+      'password': user.password,
+      'device_id': user.device_id,
+      'local_photo': user.localPhoto,
+      'online_photo': user.onlinePhoto,
+      'role': 'ETUDIANT',
+    });
 
     // 5 - Télécharger les comptes académiques depuis Firestore
     debugPrint(">>> [connection] Téléchargement des comptes académiques...");
     bool academicConfigured = false;
 
     try {
-      final List<AcademicAccount> accounts =
-          await firestoreService.getAcademicAccounts(firebaseUser.uid);
+      final List<AcademicAccount> accounts = await firestoreService
+          .getAcademicAccounts(firebaseUser.uid);
 
       if (accounts.isNotEmpty) {
         // S'assurer qu'au moins le premier compte est actif
@@ -90,9 +118,13 @@ class UsecaseUser {
         // Sauvegarder localement
         await AcademicAccountsService.saveAccounts(accounts);
         academicConfigured = true;
-        debugPrint(">>> [connection] ${accounts.length} compte(s) académique(s) sauvegardé(s)");
+        debugPrint(
+          ">>> [connection] ${accounts.length} compte(s) académique(s) sauvegardé(s)",
+        );
       } else {
-        debugPrint(">>> [connection] Aucun compte académique trouvé sur Firestore");
+        debugPrint(
+          ">>> [connection] Aucun compte académique trouvé sur Firestore",
+        );
       }
     } catch (e) {
       debugPrint(">>> [connection] Erreur chargement comptes académiques: $e");
@@ -108,9 +140,12 @@ class UsecaseUser {
       ),
     );
 
-    debugPrint(">>> [connection] ✅ Connexion terminée (academicConfigured: $academicConfigured)");
-  }
+    debugPrint(
+      ">>> [connection] ✅ Connexion terminée (academicConfigured: $academicConfigured)",
+    );
 
+    // final user = await firestoreService.getUser(firebaseUser.uid);
+  }
 
   // ===========================================================================
   //   INSCRIPTION
@@ -119,7 +154,6 @@ class UsecaseUser {
   Future<void> inscription({
     required String nom,
     required String prenom,
-    required String matricule,
     required String email,
     required String password,
     File? photoFile,
@@ -136,7 +170,9 @@ class UsecaseUser {
     );
 
     if (firebaseUser == null) {
-      throw Exception("Echec de la creation du compte Firebase : utilisateur null");
+      throw Exception(
+        "Echec de la creation du compte Firebase : utilisateur null",
+      );
     }
     debugPrint(">>> [inscription] UID : ${firebaseUser.uid}");
 
@@ -152,15 +188,15 @@ class UsecaseUser {
 
     // 4 - Upload image sur Firebase Storage
     debugPrint(">>> [inscription] Upload Firebase Storage...");
-    final String onlinePhotoUrl = await firebaseStorageService.uploadProfileImage(
-      uid: firebaseUser.uid,
-      imageFile: imageFile,
-    );
+    final String onlinePhotoUrl = await firebaseStorageService
+        .uploadProfileImage(uid: firebaseUser.uid, imageFile: imageFile);
     debugPrint(">>> [inscription] URL Firebase : $onlinePhotoUrl");
 
     // 5 - Sauvegarde locale de l'image
     debugPrint(">>> [inscription] Sauvegarde locale...");
-    final String localPhotoPath = await ImageLocalService.saveImageLocally(imageFile);
+    final String localPhotoPath = await ImageLocalService.saveImageLocally(
+      imageFile,
+    );
     debugPrint(">>> [inscription] Chemin local : $localPhotoPath");
 
     // 6 - Construction du profil utilisateur
@@ -184,7 +220,21 @@ class UsecaseUser {
     debugPrint(">>> [inscription] Sauvegarde locale du profil...");
     await LocalStorageService.saveUser(user);
 
-    // 9 - Mise à jour de l'état de l'app
+    // 9 - Sauvegarde dans la base de donnees sql
+    debugPrint(">>> [inscription] Sauvegarde locale depuis la base de donnee sql  profil...");
+    await SgcpDatabase.instance.upsertUser({
+      'id': firebaseUser.uid,
+      'nom': nom,
+      'prenom': prenom,
+      'email': email,
+      'password': passwordHash,
+      'device_id': deviceId,
+      'local_photo': localPhotoPath,
+      'online_photo': onlinePhotoUrl,
+      'role': 'ETUDIANT',
+    });
+
+    // 10 - Mise à jour de l'état de l'app
     await LocalAppStateService.save(
       AppState(
         isRegistered: true,
@@ -213,7 +263,9 @@ class UsecaseUser {
     }
 
     // Copier l'asset Flutter dans un fichier temporaire
-    debugPrint(">>> [inscription] Pas de photo choisie, utilisation de l'image par défaut...");
+    debugPrint(
+      ">>> [inscription] Pas de photo choisie, utilisation de l'image par défaut...",
+    );
     final byteData = await rootBundle.load(defaultAssetPath);
     final tempDir = await getTemporaryDirectory();
     final tempFile = File('${tempDir.path}/default_profile_$uid.png');

@@ -1,3 +1,10 @@
+// ============================================================
+// injection_usecase_groupe.dart — SGCP v2
+// Enregistre tous les impl y compris les nouveaux :
+//   - SousGroupeUpdateSqfliteImpl (SousGroupeRepositories)
+//   - SousGroupeExportSqfliteImpl
+//   - FichierExportSqfliteImpl
+// ============================================================
 
 import 'package:sgcp/feature/user/Home/groupe/Application/usecase/usecase_groupe.dart';
 import 'package:sgcp/feature/user/Home/groupe/Infrastructure/data/groupe_impl.dart';
@@ -6,18 +13,17 @@ class InjectionUsecaseGroupe {
   static late UsecaseGroupe usecaseGroupe;
 
   static void init() {
-    final updateRepo = GroupeImpl();
-    final addRepo = GroupeAddImpl();
-    final deleteRepo = GroupeDeleteImpl();
-    final getAllRepo = GroupeGetAllImpl();
-    final exportRepo = GroupeExportImpl();
-
     usecaseGroupe = UsecaseGroupe(
-      updateRepositories: updateRepo,
-      addRepositories: addRepo,
-      deleteRepositories: deleteRepo,
-      getAllRepositories: getAllRepo,
-      exportRepositories: exportRepo,
+      updateRepositories:               GroupeUpdateSqfliteImpl(),
+      addRepositories:                  GroupeAddSqfliteImpl(),
+      deleteRepositories:               GroupeDeleteSqfliteImpl(),
+      getAllRepositories:                GroupeGetAllSqfliteImpl(),
+      exportRepositories:               GroupeExportSqfliteImpl(),
+      sousGroupeRepositories:           SousGroupeUpdateSqfliteImpl(),
+      sousGroupeAddSqfliteImpl:         SousGroupeAddSqfliteImpl(),
+      fichierSousGroupeAddSqfliteImpll: FichierSousGroupeAddSqfliteImpl(),
+      sousGroupeExportImpl:             SousGroupeExportSqfliteImpl(),
+      fichierExportImpl:                FichierExportSqfliteImpl(),
     );
   }
 }

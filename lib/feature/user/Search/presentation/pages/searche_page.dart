@@ -56,6 +56,9 @@ class _SearchPageState extends State<SearchPage> {
     Future.microtask(() {
       context.read<SearchControllerApp>().init();
     });
+    textController.addListener(() {
+      setState(() {});
+    });
   }
 
   @override
@@ -85,6 +88,7 @@ class _SearchPageState extends State<SearchPage> {
   // 🔍 APPBAR PROPRE (VISIBLE 100%)
   // =========================================================
   Widget buildAppBar(SearchControllerApp controller) {
+
     return SafeArea(
       child: Container(
         padding: const EdgeInsets.all(10),
@@ -104,7 +108,7 @@ class _SearchPageState extends State<SearchPage> {
             IconButton(
               icon: Icon(Icons.arrow_back),
               onPressed: () {
-                
+                Navigator.pop(context);
               },
             ),
 
@@ -250,7 +254,9 @@ class _SearchPageState extends State<SearchPage> {
 
           return ListTile(
             leading: IconButton(
-              onPressed: () => const {},
+              onPressed: () => const {
+
+              },
               icon:const Icon(Icons.search),
             ),
             title: Text(item),

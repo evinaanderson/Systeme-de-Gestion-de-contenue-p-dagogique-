@@ -2,7 +2,7 @@ class ResponsabilitePedagogique {
   final int id;
   final int filiereId;
   final int anneeUniv;
-  final String type; // 'COORDONNATEUR_L1', 'CHEF_DEPT'
+  final String type;
 
   ResponsabilitePedagogique({
     required this.id,
